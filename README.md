@@ -2,7 +2,7 @@
 
 **A virtual laboratory for neutral-atom quantum computing**
 
-[Launch the laboratory](https://hairuohuang.github.io/Virtual-AtomBench/)
+[Launch the laboratory](https://hairuohuang.github.io/Virtual-AtomBench/) · [Experiment manual](https://hairuohuang.github.io/Virtual-AtomBench/manual.html) · [Download PDF](https://hairuohuang.github.io/Virtual-AtomBench/manual.pdf)
 
 Align a beam on a 3D optical table, explore a single optical tweezer, drive a pair of atoms and analyze simulated fluorescence. All calculations run in your browser. No installation or account is required.
 
@@ -10,13 +10,19 @@ Align a beam on a 3D optical table, explore a single optical tweezer, drive a pa
 
 ## Experiments
 
+**New to the bench?** Try [Rearrangement](https://hairuohuang.github.io/Virtual-AtomBench/#moves). Compare the four center targets before and after two simulated moves. The [manual](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#imaging) explains why a bright spot can disagree with the underlying occupancy.
+
+The current demo includes 11 presets and 13 guided experiments. Open **Lab manual** beside the experiment selector for step-by-step instructions, reference outputs and troubleshooting. All reported values are simulations.
+
+Quick starts: [RF array](https://hairuohuang.github.io/Virtual-AtomBench/#array) · [Rearrangement](https://hairuohuang.github.io/Virtual-AtomBench/#moves) · [Ramsey](https://hairuohuang.github.io/Virtual-AtomBench/#ramsey) · [Spin echo](https://hairuohuang.github.io/Virtual-AtomBench/#echo)
+
 ### 1. Align two irises
 
 In **Optics**, set both **Yaw** and **Pitch** on mirror M2 to 0 mrad. The estimated power before the objective should rise from about 1.98 to 2.38 mW. Sweep M2 yaw around zero and export the transmission curve as CSV. Select **Beam → Power meter** to intercept the beam before it reaches the atoms.
 
 ### 2. Split the beam
 
-With the mirrors aligned, select **Beam splitter**. Turn the half-wave plate to 22.5°. The monitor should receive half of the 2.4 mW input. At 45° the monitor receives all of it. The iris markers still show the geometric axis even when the transmitted beam is dark.
+Select **Polarization** under Experiments. With the half-wave plate at 22.5°, the monitor receives half of the 2.4 mW input. At 45° the monitor receives all of it. The iris markers still show the geometric axis even when the transmitted beam is dark.
 
 ### 3. Release and recapture
 
@@ -30,10 +36,42 @@ In **Atom pair**, set Ω / 2π to 1 MHz, Δ / 2π to zero, V / h to zero and pul
 
 Restore defaults. In **Imaging**, capture 50 shots and select **Analyze last batch**. Adjust the threshold to compare false positives and missed atoms across 800 simulated site readings. Repeat with a 10 ms delay: exposure now misses the light pulse. Occupancy labels are simulation ground truth, not measured data.
 
+### 6. Drive a crossed deflector
+
+In **RF array**, select **Insert RF stage**. Change the number of X and Y tones or the frequency spacing. Select a focal spot and compare its power with the total. Switch RF off, then capture a new image. The upstream power meter can still read light while the first diffracted order is dark. Bypassing the stage restores the independent 4 × 4 imaging example. The RF response and loading estimates are illustrative, not hardware settings.
+
+### 7. Measure a short pulse
+
+Open **Scope** in the inserted RF stage. Compare a 400 ns gate with a 10 ns gate. Lower the PD bandwidth and compare the receiver peak with the optical peak. This is a separate virtual test, not the polarization monitor or a camera trigger.
+
+### 8. Couple array geometry to two atoms
+
+Use a square 2 × 2 RF array and select site #1. In **Atom pair**, enable **Use RF array geometry**. Switch the partner from #2 to #4. The diagonal interaction is one eighth of the adjacent interaction in this inverse-sixth-power model. The [70S reference point](https://arxiv.org/pdf/1707.04344#page=3) is 24 MHz at 5.74 µm. Both sites are assumed occupied; other atoms are ignored.
+
+### 9. Rearrange an imperfect array
+
+Restore defaults. Insert the RF stage, set four tones per axis and a loading temperature of 5 µK. Capture an image with seed 42, then select **Rearrange**. Click sites in the initial readout to change the target. The plan uses only detected signals. The final column shows a new noisy readout after simulated moves with a separate ideal moving tweezer. Compare the measured result with the simulated truth.
+
+### 10. Move the focus
+
+In **RF array**, insert the stage and open **Relay**. Change the gap error by 1500 µm. Compare the waist at the actual focus with the radius at the nominal focal plane. The ABCD model assumes thin lenses and a paraxial Gaussian beam; aperture clipping reduces power without reshaping the wavefront.
+
+### 11. Separate atom supply from trap power
+
+In **MOT**, couple preparation to the RF array and insert the RF stage. Close the source shutter and take another image. Light is still delivered to the traps, but no atoms are loaded. Compare the loading curve with survival during a separate hold. The source and collision parameters come from different references; the transfer model is illustrative.
+
+### 12. Run a pulse sequence and read out the pair
+
+With an illuminated RF array and **Use RF array geometry** enabled, open **Pulse sequence**. Choose Rabi, Ramsey or Spin echo. Run repeated shots and compare simulated double excitation given initial double occupancy against bright pairs turning dark. The denominators differ. Vary common detuning noise or include trap-off thermal motion. A dark site does not necessarily mean Rydberg excitation.
+
+### 13. Adjust a mirror and measure repeatability
+
+Open **Alignment** and insert the meter. Turn the yaw and pitch controls, then collect 100 samples. Compare the effect of independent angular jitter and fixed gain bias. The large static reading excludes the batch perturbations. Retract the meter before using the downstream traps.
+
 ## Scope
 
 This is an uncalibrated teaching simulation, not a validated model of one specific apparatus. **References** lists literature values and device specifications. The experiments use distinct approximations. They do not constitute a single end-to-end processor simulation.
 
-For the 3D view, use a modern browser with WebGL 2. The page also runs offline when downloaded as `index.html`. The public distribution contains the browser demo and its bundled third-party notices. Research tools and experimental data are not included.
+For the 3D view, use a modern browser with WebGL 2. For offline use, keep `index.html`, `manual.html` and `manual.pdf` together. The public distribution contains the browser demo and its bundled third-party notices. Research tools and experimental data are not included.
 
 © HairuoHuang. All rights reserved for original project materials. Third-party components retain their respective licenses.

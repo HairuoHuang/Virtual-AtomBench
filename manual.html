@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Virtual AtomBench | Experiment manual</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #183532;
+      font:
+        16px/1.54 system-ui,
+        sans-serif;
+      background: #fff;
+    }
+    main,
+    nav {
+      max-width: 790px;
+      margin: auto;
+      padding: 0 22px;
+    }
+    nav {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding-block: 16px;
+      border-bottom: 1px solid #bacdc9;
+    }
+    nav a:first-child {
+      margin-right: auto;
+    }
+    a {
+      color: #006a55;
+      font-weight: 600;
+      text-underline-offset: 3px;
+    }
+    section {
+      padding: 32px 0 24px;
+      border-bottom: 2px solid #124940;
+    }
+    small {
+      font-weight: 650;
+      color: #006950;
+    }
+    h1,
+    h2 {
+      font-size: 28px;
+      line-height: 1.2;
+      margin: 8px 0 14px;
+    }
+    h3 {
+      font-size: 19px;
+      margin: 0 0 8px;
+    }
+    p {
+      margin: 5px 0 9px;
+    }
+    article {
+      border-top: 1px solid #cededb;
+      padding-top: 16px;
+      margin-top: 20px;
+      break-inside: avoid;
+    }
+    aside {
+      background: #edf6f4;
+      padding: 14px 18px;
+      margin: 16px 0;
+      border-left: 3px solid #008266;
+    }
+    b {
+      color: #114d48;
+    }
+    ol {
+      padding-left: 24px;
+    }
+    li {
+      padding: 4px;
+    }
+    @page {
+      size: A4;
+      margin: 17mm 18mm;
+    }
+    @media print {
+      body {
+        font-size: 11pt;
+        line-height: 1.42;
+        print-color-adjust: exact;
+      }
+      main {
+        padding: 0;
+      }
+      nav {
+        display: none;
+      }
+      section {
+        padding: 0;
+        border: 0;
+        break-before: page;
+      }
+      section:first-child {
+        break-before: auto;
+      }
+      h2 {
+        font-size: 21pt;
+      }
+      h3 {
+        font-size: 14pt;
+      }
+    }
+  </style>
+  <nav>
+    <a href="index.html" target="_blank" rel="noopener">Open laboratory</a
+    ><a href="manual.pdf" download>Download PDF</a><a href="#readout">Troubleshooting</a>
+  </nav>
+  <main>
+    <section>
+      <small>Virtual AtomBench / 01 · Public edition</small>
+      <h1>Experiment manual</h1>
+      <p>
+        Follow a beam from two mirrors to a simulated rubidium array, then use fluorescence to ask which
+        atoms remain. This guide covers 13 experiments. The numbers are simulation checkpoints, not
+        laboratory measurements or equipment settings.
+      </p>
+      <aside>
+        <b>First run · about five minutes</b><br />Open
+        <a href="index.html#moves" target="_blank" rel="noopener">Rearrangement</a>. Compare Initial and
+        Readback for the four central sites. Step through Next move twice. Why can a bright target count
+        disagree with simulated truth? See experiment 11.
+      </aside>
+      <h3>Choose a path</h3>
+      <ol>
+        <li>
+          <a href="#optics">Optics</a> · Align the mirrors, split the beam and measure repeatability.
+        </li>
+        <li><a href="#rf">Beam control</a> · Compare RF power, pulse response and focus.</li>
+        <li><a href="#traps">Trapping</a> · Build an array, hold atoms and test recapture.</li>
+        <li><a href="#imaging">Detection</a> · Classify fluorescence and rearrange atoms.</li>
+        <li><a href="#pairs">Coherent control</a> · Compare blockade, Rabi, Ramsey and spin echo.</li>
+        <li><a href="#readout">Reading results</a> · Record a run and diagnose unexpected outcomes.</li>
+      </ol>
+      <h3>Before each experiment</h3>
+      <p>
+        Click a linked experiment title to open its starting state in a new tab. Alternatively, choose
+        the named preset from <b>Experiments</b> on the bench. A preset replaces current parameters; the
+        undo arrow restores the previous setup. For experiments without a preset, start from a fresh
+        <a href="index.html" target="_blank" rel="noopener">laboratory</a> tab.
+      </p>
+      <p>
+        Change one parameter at a time. First keep the seed fixed to isolate that change. Then try other
+        seeds to check whether the pattern survives. Export any results you want to keep before replacing
+        the setup.
+      </p>
+      <p>
+        <b>Model boundary.</b> Open References for numerical sources. These modules combine separate
+        approximations; they are not a calibrated digital twin of one apparatus. No physical equipment is
+        controlled.
+      </p>
+    </section>
+    <section id="optics">
+      <small>Virtual AtomBench / 02 · Optical table</small>
+      <h2>Where does the light go?</h2>
+      <article>
+        <h3>01 · Align two irises</h3>
+        <p>
+          <b>Do.</b> In a fresh Optics tab, note Near iris I1 and Far iris I2. In Bench controls set
+          Mirror M2 Yaw from 0.80 to 0 mrad, then Pitch from −0.20 to 0 mrad. Select Mirror M2 · Yaw in
+          Parameter sweep and export CSV.
+        </p>
+        <p>
+          <b>Check.</b> Initial offsets are about 0.146 and 0.317 mm. Both approach zero. Pre-lens
+          estimate increases from 1.983 to about 2.376 mW for 2.4 mW incident power.
+        </p>
+        <p>
+          <b>Interpret.</b> The farther iris magnifies angular error. Even centered, a finite aperture
+          clips the tails of the beam. A sampled maximum is not a measurement of the exact optimum.
+        </p>
+      </article>
+      <article>
+        <h3><a href="index.html#split" target="_blank" rel="noopener">02 · Polarization</a></h3>
+        <p>
+          <b>Do.</b> Record Monitor PD, Clipped and Pre-lens estimate at the preset Fast axis of 22.5°.
+          Change it to 45°, then 0°.
+        </p>
+        <p>
+          <b>Check.</b> At 22.5°, the three values are about 1.200, 0.208 and 0.992 mW. Their sum is
+          2.400 mW. At 45° the monitor receives all the input.
+        </p>
+        <p>
+          <b>Interpret.</b> Half the input goes to the monitor at 22.5°; the other half still passes
+          through the irises. Axis markers show geometry even when the downstream beam is dark.
+        </p>
+      </article>
+      <article>
+        <h3>03 · Repeatability and bias</h3>
+        <p>
+          <b>Do.</b> Open Alignment on a fresh bench. Select M2 and Insert meter. Set both jitter values
+          and Gain bias to zero. Collect 100 samples. Repeat with 15 µrad angle jitter, then add 1% gain
+          bias.
+        </p>
+        <p>
+          <b>Check.</b> Compare the spread and mean of the batches, not just the static reading. Use CSV
+          to inspect individual samples.
+        </p>
+        <p>
+          <b>Interpret.</b> Jitter changes the spread; fixed gain bias shifts the scale. A repeatable
+          reading can still be biased. Retract the meter before sending light to the objective.
+        </p>
+      </article>
+    </section>
+    <section id="rf">
+      <small>Virtual AtomBench / 03 · Beam control</small>
+      <h2>From RF drive to a focused pulse</h2>
+      <article>
+        <h3><a href="index.html#input" target="_blank" rel="noopener">04 · RF modulation</a></h3>
+        <p>
+          <b>Do.</b> Choose RF array. Keep the carrier fixed, change Drive from 26 to 30 dBm and then
+          uncheck RF ON. Compare the input, AOM output and array power.
+        </p>
+        <p>
+          <b>Check.</b> Array power changes from about 0.546 to 0.780 mW and then to zero. The upstream
+          input remains near 1.983 mW.
+        </p>
+        <p>
+          <b>Interpret.</b> The acousto-optic modulator (AOM) sends only part of the input into the
+          modeled diffraction order. An upstream reading cannot verify light at a trap. Removing the RF
+          stage bypasses it instead of switching the order off.
+        </p>
+      </article>
+      <article>
+        <h3><a href="index.html#pulses" target="_blank" rel="noopener">05 · Pulse response</a></h3>
+        <p>
+          <b>Do.</b> In Scope, use Single pulse. Compare Gate width 400 and 10 ns at 20 MHz PD bandwidth.
+          Repeat at 1 MHz. Keep Acoustic path at 2 mm.
+        </p>
+        <p>
+          <b>Check.</b> Acoustic delay is about 476 ns and the step rise time is about 98 ns. The short
+          pulse has a much smaller optical peak. Narrower receiver bandwidth further smooths the
+          photodiode (PD) trace.
+        </p>
+        <p>
+          <b>Interpret.</b> TTL is the electrical command, AOM is optical power and PD is the filtered
+          response. Compare peaks in mW separately from pulse energy in pJ. This isolated test does not
+          trigger the camera.
+        </p>
+      </article>
+      <article>
+        <h3><a href="index.html#lens" target="_blank" rel="noopener">06 · Defocus</a></h3>
+        <p>
+          <b>Do.</b> In Relay, compare Gap error +1500 µm with 0 µm. Keep the L2 focal length fixed.
+          Export the axial scan.
+        </p>
+        <p>
+          <b>Check.</b> At +1500 µm, the focus shift is about −4.94 µm. The minimum radius w₀ is 0.972
+          µm, but w(0) is 1.687 µm.
+        </p>
+        <p>
+          <b>Interpret.</b> Zero denotes the nominal plane, not necessarily the waist. The trap
+          calculation follows the shifted waist. Aberrations and aperture diffraction are not included.
+        </p>
+      </article>
+    </section>
+    <section id="traps">
+      <small>Virtual AtomBench / 04 · Trapping</small>
+      <h2>Distinguish light, loading and survival</h2>
+      <article>
+        <h3><a href="index.html#array" target="_blank" rel="noopener">07 · 2D array</a></h3>
+        <p>
+          <b>Do.</b> Compare Active site #1 with #6. Reduce X tones and Y tones from four each to two
+          each. Then change X spacing alone.
+        </p>
+        <p>
+          <b>Check.</b> Initially there are 16 spots with 6.02 µm pitch. At #1 the power is about 0.043
+          mW out of 0.729 mW total. Two tones per axis give four spots.
+        </p>
+        <p>
+          <b>Interpret.</b> Crossed acousto-optic deflectors (AODs) distribute power among sites.
+          Frequency offsets affect efficiency, so powers may differ. The loading percentage is a model
+          probability, not proof that a site contains an atom.
+        </p>
+      </article>
+      <article>
+        <h3><a href="index.html#prep" target="_blank" rel="noopener">08 · Vacuum hold</a></h3>
+        <p>
+          <b>Do.</b> In MOT, keep coupling to the RF array on. Compare a 20 s hold with a zero hold at 30
+          nPa. Next close Source shutter, open Imaging and capture again.
+        </p>
+        <p>
+          <b>Check.</b> At 20 s the supply factor is 98.33% and hold survival is 49.17%. Their product is
+          about 48.35%. At zero hold survival is 100%. Closing the source removes the supply, not the
+          light.
+        </p>
+        <p>
+          <b>Interpret.</b> The magneto-optical trap (MOT) supplies atoms. Background collisions reduce
+          survival. Expected occupancy is an average over repeats, not an integer count for a particular
+          frame.
+        </p>
+      </article>
+      <article>
+        <h3><a href="index.html#single" target="_blank" rel="noopener">09 · Recapture</a></h3>
+        <p>
+          <b>Do.</b> Keep the linked single site and seed fixed. At 20 µK compare release times of 0, 20
+          and 60 µs. Repeat at 40 µK.
+        </p>
+        <p>
+          <b>Check.</b> At 20 µK and 20 µs, 3215 of 6000 initially bound samples return (53.6%). Higher
+          temperature generally reduces recapture at the same nonzero delay.
+        </p>
+        <p>
+          <b>Interpret.</b> This is survival conditional on initial trapping. The curve reuses the same
+          sample across times. If the depth in µK is below five times the temperature, the approximation
+          is disabled.
+        </p>
+      </article>
+    </section>
+    <section id="imaging">
+      <small>Virtual AtomBench / 05 · Detection</small>
+      <h2>What can a bright spot tell us?</h2>
+      <article>
+        <h3>10 · Classify fluorescence</h3>
+        <p>
+          <b>Do.</b> Open Imaging in a fresh laboratory tab. Click 50 shots and Analyze last batch.
+          Record false positives and missed atoms at two thresholds. Close the analysis, set Delay to 10
+          ms and acquire a new batch.
+        </p>
+        <p>
+          <b>Check.</b> A 4 × 4 image contributes 16 site readings per shot, or 800 per batch. Increasing
+          the threshold rejects dim signals. With the default light pulse and 10 ms delay, overlap falls
+          to zero.
+        </p>
+        <p>
+          <b>Interpret.</b> A false positive is an empty site labeled bright. A miss is an occupied site
+          labeled dark. Raising the threshold cannot increase false positives on a fixed batch, but can
+          increase misses. No overlap means no useful fluorescence signal, not necessarily no atoms.
+        </p>
+      </article>
+      <article>
+        <h3><a href="index.html#moves" target="_blank" rel="noopener">11 · Rearrangement</a></h3>
+        <p>
+          <b>Do.</b> Keep the Center target and seed 42. Inspect Initial. Use Next move twice to follow
+          Plan. Compare Readback with Simulated truth. Change the threshold or choose a larger target to
+          test robustness.
+        </p>
+        <p>
+          <b>Check.</b> With the preset, Bright targets goes from 2/4 to 4/4 in two moves covering 12.04
+          µm. The verification exposure uses seed 43. Readback already shows the predicted final frame
+          while the middle panel steps through the plan.
+        </p>
+        <p>
+          <b>Interpret.</b> The planner sees detected signals only. The four in the denominator counts
+          requested targets, not the whole array. Shortfall indicates uncovered demand. A false detection
+          can lead to an attempted move from an empty site. Transport itself is idealized.
+        </p>
+      </article>
+      <aside>
+        <b>Report both counts.</b> Simulated truth is an internal check unavailable in a real image. A
+        successful example with one seed does not establish a rearrangement success rate. Repeat over
+        fresh initial frames.
+      </aside>
+    </section>
+    <section id="pairs">
+      <small>Virtual AtomBench / 06 · Two atoms</small>
+      <h2>Separate excitation from atom loss</h2>
+      <article>
+        <h3>
+          <a href="index.html#pair" target="_blank" rel="noopener">12 · Pair geometry and blockade</a>
+        </h3>
+        <p>
+          <b>Do.</b> With site #1 active, compare partner #2 with #4. Then disable Use RF array geometry.
+          Set Ω/2π = 1 MHz, Δ/2π = 0, duration = 0.5 µs and V/h = 0 MHz. Repeat at V/h = 10 MHz.
+        </p>
+        <p>
+          <b>Check.</b> In the linked square array the adjacent pair has V/h ≈ 18.04 MHz and the diagonal
+          pair ≈ 2.255 MHz. In manual mode at zero interaction the pulse produces 100% rr. At 10 MHz
+          double excitation is suppressed.
+        </p>
+        <p>
+          <b>Interpret.</b> The diagonal distance is √2 times longer; the inverse-sixth-power interaction
+          becomes eight times smaller. gg means neither atom excited, gr + rg exactly one, rr both. The
+          three probabilities sum to 100% apart from rounding. Both sites start occupied.
+        </p>
+      </article>
+      <article>
+        <h3>
+          13 · Rabi, <a href="index.html#ramsey" target="_blank" rel="noopener">Ramsey</a> and
+          <a href="index.html#echo" target="_blank" rel="noopener">Spin echo</a>
+        </h3>
+        <p>
+          <b>Do.</b> Open Ramsey. Set Shots to 200 and Run sequence. Compare Common detuning σ at 50 and
+          0 kHz. Restore 50 kHz and switch to Spin echo. For Rabi, select that protocol and vary the
+          drive duration in Atom pair. Repeat with Trap-off motion where available.
+        </p>
+        <p>
+          <b>Check.</b> Before edits, the Ramsey preset gives conditional P(rr) ≈ 32.61%; the echo preset
+          gives ≈ 14.92%. For a phase scan, compare several final phases at fixed free time rather than
+          one endpoint.
+        </p>
+        <p>
+          <b>Interpret.</b> Rabi varies driven evolution. Ramsey probes phase accumulated between pulses.
+          Echo adds a refocusing pulse. A smaller rr value at one setting does not by itself imply better
+          coherence.
+        </p>
+      </article>
+      <aside>
+        <b>Watch the denominator.</b> Conditional theory assumes both atoms loaded. Bright-to-dark counts
+        start from detected bright pairs. Loss and classification errors can mimic excitation. A missing
+        denominator is not a zero probability.
+      </aside>
+    </section>
+    <section id="readout">
+      <small>Virtual AtomBench / 07 · Lab notebook</small>
+      <h2>Record and troubleshoot a run</h2>
+      <h3>Minimum record</h3>
+      <p>
+        Write down the preset, changed control, units, seed, number of trials, active site, partner,
+        threshold and any enabled links. Keep the original CSV or JSON beside your interpretation.
+      </p>
+      <aside>
+        <b>Example · recapture</b><br />Single site, linked power 0.793 mW, 20 µK, 20 µs release.
+        3215/6000 initially bound samples survived. This says nothing about the probability of loading
+        that site from an empty trap.
+      </aside>
+      <article>
+        <h3>Power at the meter but no atoms</h3>
+        <p>
+          Select Beam → Objective. Check polarization, both irises, Insert RF stage, RF ON, the selected
+          site and Source shutter if MOT coupling is enabled. Confirm nonzero exposure overlap and
+          capture a new frame.
+        </p>
+      </article>
+      <article>
+        <h3>Results do not match this manual</h3>
+        <p>
+          Reopen the preset in a fresh tab. Check units: ms for imaging, µs for release and ns for RF
+          gates. Match the seed and shot count. The linked models use site power, not total array power.
+          Display rounding can hide small changes.
+        </p>
+      </article>
+      <article>
+        <h3>3D view or files unavailable</h3>
+        <p>
+          Use a current browser with WebGL 2 for the optical table. Numerical controls remain available
+          without it. For offline use, keep index.html, manual.html and manual.pdf in the same folder.
+          Links in this PDF open the online lab.
+        </p>
+      </article>
+      <p>
+        <a href="https://github.com/HairuoHuang/Virtual-AtomBench">Project and updates</a> · Virtual
+        AtomBench · Public teaching simulation
+      </p>
+    </section>
+  </main>
+</html>
