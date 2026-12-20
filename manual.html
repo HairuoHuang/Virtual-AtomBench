@@ -139,7 +139,8 @@
         <li><a href="#traps">Trapping</a> · Build an array, hold atoms and test recapture.</li>
         <li><a href="#imaging">Detection</a> · Classify fluorescence and rearrange atoms.</li>
         <li><a href="#pairs">Coherent control</a> · Compare blockade, Rabi, Ramsey and spin echo.</li>
-        <li><a href="#readout">Reading results</a> · Record a run and diagnose unexpected outcomes.</li>
+        <li><a href="#station">Workstation</a> · Scan, compare and export experiments.</li>
+        <li><a href="#readout">Reading results</a> · Diagnose unexpected outcomes.</li>
       </ol>
       <h3>Before each experiment</h3>
       <p>
@@ -419,8 +420,49 @@
         denominator is not a zero probability.
       </aside>
     </section>
+    <section id="station">
+      <small>Virtual AtomBench / 07 · Workstation</small>
+      <h2>Run an experiment and compare results</h2>
+      <p>
+        Open <b>Workstation</b> in the top toolbar. Select the scan, range, number of points, shots per
+        point and random seed. Run experiment samples a snapshot of the current settings without moving
+        the physical controls. Stop discards an incomplete scan.
+      </p>
+      <h3>Three scans</h3>
+      <p>
+        <b>M2 yaw.</b> Use −3 to 3 mrad, 31 points and 100 shots. The virtual meter samples upstream of
+        the RF stage using Alignment noise settings. A three-point quadratic estimate is shown only for a
+        strict interior peak with valid neighbors. It is not a calibration.
+      </p>
+      <p>
+        <b>Release time.</b> In Tweezer set 20 µK. Scan 0 to 60 µs in 31 points with 500 shots. Repeat at
+        40 µK. Each time point samples a new initially bound ensemble, unlike the shared ensemble in the
+        Tweezer plot. Expect some sampling variation.
+      </p>
+      <p>
+        <b>Interaction V/h.</b> Set Atom pair to 1 MHz drive, zero detuning and 0.5 µs duration. Scan 0
+        to 10 MHz. This overrides the interaction, including linked geometry. Each shot samples rr or not
+        rr, assuming both atoms loaded. This is not fluorescence detection.
+      </p>
+      <h3>Read the curve</h3>
+      <p>
+        Click a point or move the slider to inspect run A. SD is the sample standard deviation of valid
+        shots. SE = SD / √n is the error bar, not a confidence interval. Out-of-range meter values are
+        excluded and may bias means. No valid readings produce a gap. A zero SE for all-success trials
+        does not guarantee certainty.
+      </p>
+      <p>
+        Use Compare with to overlay another run of the same type (B, dashed). Check time, units and
+        conditions in Data by point and Run conditions. The vertical cursor and metrics refer to A.
+      </p>
+      <aside>
+        Lab notebook stores completed runs and notes locally in this browser. Clearing site data can
+        remove them. Export CSV for per-point statistics, JSON for settings and notes, or use the printer
+        icon to print or save a PDF through your browser.
+      </aside>
+    </section>
     <section id="readout">
-      <small>Virtual AtomBench / 07 · Lab notebook</small>
+      <small>Virtual AtomBench / 08 · Lab notebook</small>
       <h2>Record and troubleshoot a run</h2>
       <h3>Minimum record</h3>
       <p>
