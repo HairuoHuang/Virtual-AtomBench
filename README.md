@@ -10,7 +10,7 @@ Align a beam on a 3D optical table, explore a single optical tweezer, drive a pa
 
 ## Experiments
 
-In **Optics**, switch between **Teaching** (852 nm in false color, path filters and component labels) and **Realistic** (no beam overlay or labels). Choose **M2** for a close-up and click the mirror mount to open Alignment. The appearance is illustrative, not a vendor CAD replica.
+In **Optics**, use **Beam** to toggle the 852 nm overlay without changing power or hiding component labels. Filter the trap or monitor path. Choose **M2** for a close-up and click the mirror mount to open Alignment. The appearance is illustrative, not a vendor CAD replica.
 
 **New to the bench?** Try [Rearrangement](https://hairuohuang.github.io/Virtual-AtomBench/#moves). Compare the four center targets before and after two simulated moves. The [manual](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#imaging) explains why a bright spot can disagree with the underlying occupancy.
 
