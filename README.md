@@ -20,6 +20,8 @@ Quick starts: [RF array](https://hairuohuang.github.io/Virtual-AtomBench/#array)
 
 ### 1. Align two irises
 
+Use **Top** and drag M1, M2, I1 or I2 by the mount or label. ΔX follows the table length and ΔZ the depth. Use the coordinate inputs for 0.01 mm adjustments. The lock prevents accidental edits to the selected mount; the adjacent reset arrow zeros its offsets. Presets and full resets replace the layout. Try moving I1 from ΔZ = 0 to 5 mm and then 30 mm: the housing first blocks the light and then clears the beam. Return it to zero before alignment. Travel is bounded; other equipment is not freely placeable.
+
 In **Optics**, set both **Yaw** and **Pitch** on mirror M2 to 0 mrad. The estimated power before the objective should rise from about 1.98 to 2.38 mW. Sweep M2 yaw around zero and export the transmission curve as CSV. Select **Beam → Power meter** to intercept the beam before it reaches the atoms.
 
 ### 2. Split the beam
