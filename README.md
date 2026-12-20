@@ -10,6 +10,8 @@ Align a beam on a 3D optical table, explore a single optical tweezer, drive a pa
 
 ## Experiments
 
+**[Paper study: Evered et al. (2023)](https://hairuohuang.github.io/Virtual-AtomBench/#evered)** · Reconstruct the fixed-amplitude CZ pulse from [Fig. 1c and Methods Eq. (1)](https://doi.org/10.1038/s41586-023-06481-y). Compare ideal and finite blockade, switch the interaction off and export both simulated trajectories. This is not a reproduction of the experimental fidelity benchmark. [Study guide](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#evered).
+
 **[Workstation](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#station)** runs three scans from the current bench: M2 yaw, release time and double excitation versus interaction. Set a range, points, shots and seed. Inspect the mean and uncertainty at each point, overlay a previous run, and add notes in Results. The notebook is local to your browser. Export CSV, JSON or a printable report before clearing site data.
 
 In **Optics**, use **Beam** to toggle the 852 nm overlay without changing power or hiding component labels. Filter the trap or monitor path. Choose **M2** for a close-up and click the mirror mount to open Alignment. The appearance is illustrative, not a vendor CAD replica.

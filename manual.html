@@ -140,6 +140,7 @@
         <li><a href="#imaging">Detection</a> · Classify fluorescence and rearrange atoms.</li>
         <li><a href="#pairs">Coherent control</a> · Compare blockade, Rabi, Ramsey and spin echo.</li>
         <li><a href="#station">Workstation</a> · Scan, compare and export experiments.</li>
+        <li><a href="#evered">Evered et al.</a> · Model a phase-modulated CZ pulse.</li>
         <li><a href="#readout">Reading results</a> · Diagnose unexpected outcomes.</li>
       </ol>
       <h3>Before each experiment</h3>
@@ -461,8 +462,52 @@
         icon to print or save a PDF through your browser.
       </aside>
     </section>
+    <section id="evered">
+      <small>Virtual AtomBench / 08 · Paper study</small>
+      <h2>
+        <a href="index.html#evered" target="_blank" rel="noopener">Evered et al. (2023) · CZ gate</a>
+      </h2>
+      <p>
+        Open <b>Workstation → Evered · CZ</b>. This standalone calculation reconstructs the
+        fixed-amplitude phase profile in the left panel of Fig. 1c. It does not use the 70S array model.
+        The population curves are predictions, not digitized experimental points.
+      </p>
+      <h3>1 · Reconstruct the pulse</h3>
+      <p>
+        From <a href="https://doi.org/10.1038/s41586-023-06481-y">Evered et al., Nature 622 (2023)</a>,
+        Methods Eq. (1), set φ(t) = A cos(ωt − φ₀) + δ₀t with A/2π = 0.1122, ω/Ω = 1.0431, φ₀ = −0.7318
+        rad and δ₀ = 0. The published duration ΩT/2π = 1.215 gives 264.13 ns at Ω/2π = 4.6 MHz. These are
+        rounded parameters, not the calibrated waveform of any individual gate.
+      </p>
+      <h3>2 · Check return and phase</h3>
+      <p>
+        Green shows |r⟩ for a single driven atom. Orange and violet show the symmetric singly excited
+        state W and |rr⟩ for input |11⟩. A CZ must both return population and accumulate a conditional
+        phase of π. The table reports the wrapped phase error, final mean leakage and coherent average
+        gate fidelity after single-qubit phase correction.
+      </p>
+      <h3>3 · Remove the interaction</h3>
+      <p>
+        Compare the ideal blockade limit with the finite model at V/h = +450 MHz, using the reported
+        approximate strength. Set V/h to zero. Almost all population returns, but the atoms evolve
+        independently and the finite-model CZ fidelity drops to about 40%. Reset restores the study
+        settings. CSV contains both trajectories and final metrics.
+      </p>
+      <aside>
+        <b>Do not equate these numbers.</b> The 99.52(4)% in Fig. 2d was inferred from a Bell-state decay
+        fit. The coherent model omits scattering, radiative decay, motion and technical noise. No
+        experimental shots are loaded. The paper directs requests for underlying data to its
+        corresponding author.
+      </aside>
+      <p>
+        Reference:
+        <a href="https://arxiv.org/abs/quant-ph/0701138"
+          >Pedersen et al., Fidelity of quantum operations</a
+        >. The calculation retains leakage rather than renormalizing surviving shots.
+      </p>
+    </section>
     <section id="readout">
-      <small>Virtual AtomBench / 08 · Lab notebook</small>
+      <small>Virtual AtomBench / 09 · Lab notebook</small>
       <h2>Record and troubleshoot a run</h2>
       <h3>Minimum record</h3>
       <p>
