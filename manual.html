@@ -170,7 +170,9 @@
         <li><a href="#imaging">Detection</a> · Classify fluorescence and rearrange atoms.</li>
         <li><a href="#pairs">Coherent control</a> · Compare blockade, Rabi, Ramsey and spin echo.</li>
         <li><a href="#station">Workstation</a> · Scan, compare and export experiments.</li>
-        <li><a href="#evered">Evered et al.</a> · Model a phase-modulated CZ pulse.</li>
+        <li>
+          <a href="#evered">Evered CZ</a> · <a href="#platforms">Laser errors and Bluvstein logic</a>
+        </li>
         <li><a href="#readout">Reading results</a> · Diagnose unexpected outcomes.</li>
       </ol>
       <h3>Before each experiment</h3>
@@ -637,8 +639,52 @@
         >. The calculation retains leakage rather than renormalizing surviving shots.
       </p>
     </section>
+    <section id="platforms">
+      <small>Virtual AtomBench / 11 · Lab setup</small>
+      <h2>From hardware to logical gates</h2>
+      <p>
+        Open <a href="index.html#lab" target="_blank" rel="noopener">Lab setup</a>. The live bench reads
+        the current beam path. Presets preview a replacement configuration before loading. The two paper
+        studies use independent hardware models, not the 852 nm beam. JSON records the source DOI,
+        assumptions and simulated outputs at the selected stage.
+      </p>
+      <h3><a href="index.html#gate" target="_blank" rel="noopener">Evered · vary laser power</a></h3>
+      <p>
+        At 100% on both beams, the drive is 4.6 MHz. With fixed beam areas and detuning, the effective
+        Rabi frequency scales as the square root of the product of relative powers. Set 420 nm to 81%:
+        the drive becomes 4.14 MHz. Inspect phase and populations. The timing and phase waveform stay
+        fixed, so the return probability changes. Inspecting replaces the workstation CZ inputs, not the
+        optical bench.
+      </p>
+      <p>
+        At baseline, the mean integrated Rydberg occupation is 101.57 ns over the four basis inputs,
+        counting double excitation twice. Dividing by a trial 100 µs lifetime gives about 0.102% decay
+        probability to first order. This is not a gate infidelity. The +450 MHz interaction is
+        illustrative; see <a href="#evered">the CZ study</a> for the comparison limits.
+      </p>
+      <h3>
+        <a href="index.html#bluvstein" target="_blank" rel="noopener">Bluvstein · trace an X fault</a>
+      </h3>
+      <p>
+        The <a href="https://doi.org/10.1038/s41586-023-06927-3">processor paper</a> describes static SLM
+        traps, mobile AOD tweezers and separate zones. Its typical 20 × 4 gate layout is shown as
+        capacity. Here only seven pairs implement one transversal CNOT between two distance-three
+        colour-code blocks. This is a schematic schedule, not measured trajectories.
+      </p>
+      <p>
+        Choose Storage. Toggle 1 on control A. Step through transport, CNOT and readout. Orange marks X
+        before correction. The target inherits the fault. Both syndromes are 001: flipping site 1
+        restores both blocks (I_L). Add fault 2: 011 directs correction to site 3, leaving a logical X_L
+        on each block. Site labels are binary parity-check columns.
+      </p>
+      <aside>
+        Two 100 µm legs at 0.5 µm/µs take 400 µs excluding gates and handoffs. With 14 atoms and 4
+        handoffs each, survival is 0.999⁵⁶ ≈ 94.55%. These are trial settings, not reported losses. The
+        decoder assumes no loss and perfect checks; it does not measure a logical error rate.
+      </aside>
+    </section>
     <section id="readout">
-      <small>Virtual AtomBench / 11 · Lab notebook</small>
+      <small>Virtual AtomBench / 12 · Lab notebook</small>
       <h2>Record and troubleshoot a run</h2>
       <h3>Minimum record</h3>
       <p>

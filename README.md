@@ -1,6 +1,6 @@
 # Virtual AtomBench
 
-**A virtual laboratory for neutral-atom quantum computing**
+**A modular, physics-based virtual laboratory for neutral-atom quantum computing**
 
 [Launch the laboratory](https://hairuohuang.github.io/Virtual-AtomBench/) · [Experiment manual](https://hairuohuang.github.io/Virtual-AtomBench/manual.html) · [Download PDF](https://hairuohuang.github.io/Virtual-AtomBench/manual.pdf)
 
@@ -9,6 +9,11 @@ Align a beam on a 3D optical table, explore a single optical tweezer, drive a pa
 [![Virtual AtomBench: optical table with mirrors, polarization optics, irises and a vacuum cell](bench.png)](https://hairuohuang.github.io/Virtual-AtomBench/)
 
 ## Experiments
+
+[Lab setup](https://hairuohuang.github.io/Virtual-AtomBench/#lab) shows hardware, physics and experiment protocol together. Preview a preset or explore either standalone paper model. [Study guide and checks](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#platforms).
+
+- [Evered · laser sensitivity](https://hairuohuang.github.io/Virtual-AtomBench/#gate): vary relative powers at fixed pulse timing. Compare coherent error with a separate lifetime estimate.
+- [Bluvstein · zoned processor](https://hairuohuang.github.io/Virtual-AtomBench/#bluvstein): transport two seven-atom code blocks, propagate X faults through a transversal CNOT and decode ideal syndromes. A teaching subset of the [Nature paper](https://doi.org/10.1038/s41586-023-06927-3), not an experimental logical error benchmark.
 
 **[Paper study: Evered et al. (2023)](https://hairuohuang.github.io/Virtual-AtomBench/#evered)** · Reconstruct the fixed-amplitude CZ pulse from [Fig. 1c and Methods Eq. (1)](https://doi.org/10.1038/s41586-023-06481-y). Compare ideal and finite blockade, switch the interaction off and export both simulated trajectories. This is not a reproduction of the experimental fidelity benchmark. [Study guide](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#evered).
 
