@@ -16,7 +16,7 @@ Align a beam on a 3D optical table, explore a single optical tweezer, drive a pa
 
 In **Optics**, use **Beam** to toggle the 852 nm overlay without changing power or hiding component labels. Filter the trap or monitor path. Choose **M2** for a close-up and click the mirror mount to open Alignment. The appearance is illustrative, not a vendor CAD replica.
 
-**New to the bench?** Try [Rearrangement](https://hairuohuang.github.io/Virtual-AtomBench/#moves). Compare the four center targets before and after two simulated moves. The [manual](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#imaging) explains why a bright spot can disagree with the underlying occupancy.
+**New to the bench?** [Follow the beam from the laser to your first image](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#walkthrough). The guided run explains why PM, AOM and AOD start outside the beam and how to check each stage. Then try [Rearrangement](https://hairuohuang.github.io/Virtual-AtomBench/#moves) to compare four center targets before and after two moves.
 
 The current demo includes 11 presets and 13 guided experiments. Open **Lab manual** beside the experiment selector for step-by-step instructions, reference outputs and troubleshooting. All reported values are simulations.
 

@@ -155,10 +155,10 @@
         laboratory measurements or equipment settings.
       </p>
       <aside>
-        <b>First run · about five minutes</b><br />Open
-        <a href="index.html#moves" target="_blank" rel="noopener">Rearrangement</a>. Compare Initial and
-        Readback for the four central sites. Step through Next move twice. Why can a bright target count
-        disagree with simulated truth? See experiment 11.
+        <b>First run · <a href="#walkthrough">Follow the beam</a></b
+        ><br />
+        Align the mirrors, measure power, insert the RF stage and
+        <a href="#first-image">capture your first image</a>. Use one fresh tab for the entire run.
       </aside>
       <h3>Choose a path</h3>
       <ol>
@@ -191,8 +191,98 @@
         controlled.
       </p>
     </section>
+    <section id="walkthrough">
+      <small>Virtual AtomBench / 02 · Guided run · Part 1 of 2</small>
+      <h2>Follow the beam from the laser to the meter</h2>
+      <p>
+        Open a <a href="index.html" target="_blank" rel="noopener">fresh laboratory tab</a>. Select
+        <b>Optics → Top</b>, check <b>Beam</b> and choose <b>All paths</b>. Leave the four mounts at zero
+        displacement. Do not load a preset during this walkthrough: it would replace your adjustments.
+      </p>
+      <aside>
+        <b>Input:</b> LAS → M1 → HWP → PBS<br />
+        <b>Monitor branch:</b> PBS → PD<br />
+        <b>Trap branch:</b> PBS → M2 → I1 → I2 → PM <em>or</em> the downstream optics
+      </aside>
+      <h3>1 · LAS and M1: establish the input</h3>
+      <p>
+        In <b>Bench controls</b> keep Laser Power at 2.4 mW, Radius at 0.32 mm and both M1 angles at 0
+        mrad. M1 turns the beam toward the wave plate. The orange line represents 852 nm light.
+        Unchecking Beam hides the drawing, not the light in the simulation.
+      </p>
+      <h3>2 · HWP, PBS and PD: test the monitor</h3>
+      <p>
+        Set the half-wave plate (HWP) <b>Fast axis</b> to 22.5°. The polarizing beam splitter (PBS) sends
+        1.200 mW to the monitor photodetector (PD). At 45° the entire input goes to PD and the trap
+        branch goes dark. <b>Return to 0°.</b> Monitor PD now reads zero because all the power goes
+        toward M2.
+      </p>
+      <h3>3 · M2, I1 and I2: center both spots</h3>
+      <p>
+        Under Mirror M2 change <b>Yaw</b> from 0.80 to 0 mrad, then <b>Pitch</b> from −0.20 to 0 mrad.
+        Below the scene, Pre-lens estimate should read <b>1.983 → 2.376 → 2.382 mW</b>. Both iris offsets
+        reach 0.000 mm and Transmission reaches 99.2%. The irises still clip the beam edges.
+      </p>
+      <h3>4 · PM: measure, then retract</h3>
+      <p>
+        Select <b>Beam → Power meter</b>. The meter slides into the path and stops the beam. Open
+        <b>Alignment → 100 samples</b>. Compare the batch mean μ with the static PM value (about 2.382
+        mW); s measures shot-to-shot spread. Uncheck <b>Insert meter</b>, close Alignment and confirm
+        <b>Beam → Objective</b>.
+      </p>
+      <p><a href="#first-image">Continue with the same tab: insert the RF stage →</a></p>
+    </section>
+    <section id="first-image">
+      <small>Virtual AtomBench / 03 · Guided run · Part 2 of 2</small>
+      <h2>Build four traps and acquire an image</h2>
+      <p>
+        Continue from <a href="#walkthrough">the aligned bench</a>. PM should now be off the path. The
+        AOM, AOD and relay lenses also start off the path, but for a different reason: the RF stage is
+        initially bypassed.
+      </p>
+      <aside>
+        <b>With the stage inserted:</b> I2 → AOM → AOD → L1 → L2 → OBJ → VAC<br />
+        <b>Separate readout:</b> fluorescence from atoms in VAC → CAM
+      </aside>
+      <h3>5 · AOM and AOD: switch on the array</h3>
+      <p>
+        Open <b>RF array</b>. Check <b>Insert RF stage</b> and <b>RF ON</b>. Keep Carrier at 80 MHz,
+        Drive at 30 dBm and X and Y tones at 2 each. The acousto-optic modulator (AOM) controls
+        diffracted power. The deflectors (AOD) distribute it among four sites. Use <b>Optics → RF</b> to
+        see the inserted hardware; use the RF array map to see individual spots.
+      </p>
+      <p>
+        <b>Check:</b> 2.382 mW input → 1.905 mW after AOM → 0.937 mW total after XY + OBJ. Uncheck RF ON:
+        the input stays lit while the modeled diffracted order goes dark.
+        <b>Switch it back on.</b> Removing the stage would bypass it instead.
+      </p>
+      <h3>6 · L1, L2 and OBJ: check the focus</h3>
+      <p>
+        Open <b>Relay</b>, leave Gap error at zero and close it. The lenses relay the beam to the
+        objective (OBJ). Site #1 should show about 0.234 mW and a 0.973 µm waist. In <b>Tweezer</b>,
+        enable <b>Use transmitted power from the optical bench</b>. Depth is 71.8 µK, too shallow for the
+        model at 30 µK. Set Temperature to <b>10 µK</b> and Release time to <b>20 µs</b>. Seed 17 gives
+        3772/6000 recaptured (62.9%). This test does not set the RF loading temperature.
+      </p>
+      <h3>7 · MOT, VAC and CAM: distinguish light from atoms</h3>
+      <p>
+        In <b>MOT</b> enable <b>Source shutter</b> and <b>Couple to RF array</b>. Expected occupancy is
+        about 2.75/4. Select <b>Imaging → Capture</b>. Our seed 43 frame showed 3/4 bright sites. A
+        single image need not equal the average.
+      </p>
+      <p>
+        Close Source shutter and capture again. Expected occupancy falls to zero, even though the traps
+        still have light. Reopen the shutter. Use <b>50 shots → Analyze last batch</b> to check detection
+        errors. For a separate 4 × 4 run, try
+        <a href="index.html#moves" target="_blank" rel="noopener">Rearrangement</a>.
+      </p>
+      <p>
+        <a href="#station">Compare scans</a> · <a href="#evered">What changes for Evered CZ?</a> ·
+        <a href="#readout">Troubleshoot</a>
+      </p>
+    </section>
     <section id="optics">
-      <small>Virtual AtomBench / 02 · Optical table</small>
+      <small>Virtual AtomBench / 04 · Optical table</small>
       <h2>Where does the light go?</h2>
       <p>
         <b>Move a mount.</b> Drag M1, M2, I1 or I2 in Top view, or enter table offsets ΔX and ΔZ in mm.
@@ -213,7 +303,7 @@
         </p>
         <p>
           <b>Check.</b> Initial offsets are about 0.146 and 0.317 mm. Both approach zero. Pre-lens
-          estimate increases from 1.983 to about 2.376 mW for 2.4 mW incident power.
+          estimate rises from 1.983 to 2.376 mW after Yaw, then 2.382 mW after Pitch.
         </p>
         <p>
           <b>Interpret.</b> The farther iris magnifies angular error. Even centered, a finite aperture
@@ -253,7 +343,7 @@
       </article>
     </section>
     <section id="rf">
-      <small>Virtual AtomBench / 03 · Beam control</small>
+      <small>Virtual AtomBench / 05 · Beam control</small>
       <h2>From RF drive to a focused pulse</h2>
       <article>
         <h3><a href="index.html#input" target="_blank" rel="noopener">04 · RF modulation</a></h3>
@@ -305,7 +395,7 @@
       </article>
     </section>
     <section id="traps">
-      <small>Virtual AtomBench / 04 · Trapping</small>
+      <small>Virtual AtomBench / 06 · Trapping</small>
       <h2>Distinguish light, loading and survival</h2>
       <article>
         <h3><a href="index.html#array" target="_blank" rel="noopener">07 · 2D array</a></h3>
@@ -358,7 +448,7 @@
       </article>
     </section>
     <section id="imaging">
-      <small>Virtual AtomBench / 05 · Detection</small>
+      <small>Virtual AtomBench / 07 · Detection</small>
       <h2>What can a bright spot tell us?</h2>
       <article>
         <h3>10 · Classify fluorescence</h3>
@@ -403,7 +493,7 @@
       </aside>
     </section>
     <section id="pairs">
-      <small>Virtual AtomBench / 06 · Two atoms</small>
+      <small>Virtual AtomBench / 08 · Two atoms</small>
       <h2>Separate excitation from atom loss</h2>
       <article>
         <h3>
@@ -452,7 +542,7 @@
       </aside>
     </section>
     <section id="station">
-      <small>Virtual AtomBench / 07 · Workstation</small>
+      <small>Virtual AtomBench / 09 · Workstation</small>
       <h2>Run an experiment and compare results</h2>
       <p>
         Open <b>Workstation</b> in the top toolbar. Select the scan, range, number of points, shots per
@@ -493,7 +583,7 @@
       </aside>
     </section>
     <section id="evered">
-      <small>Virtual AtomBench / 08 · Paper study</small>
+      <small>Virtual AtomBench / 10 · Paper study</small>
       <h2>
         <a href="index.html#evered" target="_blank" rel="noopener">Evered et al. (2023) · CZ gate</a>
       </h2>
@@ -501,6 +591,17 @@
         Open <b>Workstation → Evered · CZ</b>. This standalone calculation reconstructs the
         fixed-amplitude phase profile in the left panel of Fig. 1c. It does not use the 70S array model.
         The population curves are predictions, not digitized experimental points.
+      </p>
+      <p>
+        <b>Is this the same apparatus?</b> No. Our 852 nm teaching bench does not drive this calculation.
+        The
+        <a
+          href="https://eapg.mit.edu/wp-content/uploads/2023/12/High_Fidelity_Gates_Nature_s41586-023-06481-y-1.pdf#page=6"
+          >paper’s Methods</a
+        >
+        describe 850 nm static traps from a spatial light modulator, 810 nm moving traps from crossed
+        deflectors and separate 420 and 1013 nm excitation beams. Changing LAS power here does not set
+        the CZ Rabi frequency.
       </p>
       <h3>1 · Reconstruct the pulse</h3>
       <p>
@@ -511,7 +612,7 @@
       </p>
       <h3>2 · Check return and phase</h3>
       <p>
-        Green shows |r⟩ for a single driven atom. Orange and violet show the symmetric singly excited
+        Teal shows |r⟩ for a single driven atom. Orange and violet show the symmetric singly excited
         state W and |rr⟩ for input |11⟩. A CZ must both return population and accumulate a conditional
         phase of π. The table reports the wrapped phase error, final mean leakage and coherent average
         gate fidelity after single-qubit phase correction.
@@ -537,7 +638,7 @@
       </p>
     </section>
     <section id="readout">
-      <small>Virtual AtomBench / 09 · Lab notebook</small>
+      <small>Virtual AtomBench / 11 · Lab notebook</small>
       <h2>Record and troubleshoot a run</h2>
       <h3>Minimum record</h3>
       <p>
