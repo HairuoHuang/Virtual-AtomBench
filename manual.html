@@ -646,7 +646,8 @@
         Open <a href="index.html#lab" target="_blank" rel="noopener">Lab setup</a>. The live bench reads
         the current beam path. Presets preview a replacement configuration before loading. The two paper
         studies use independent hardware models, not the 852 nm beam. JSON records the source DOI,
-        assumptions and simulated outputs at the selected stage.
+        assumptions and simulated outputs at the selected stage. See
+        <a href="#processor">3D controls and noise</a>.
       </p>
       <h3><a href="index.html#gate" target="_blank" rel="noopener">Evered · vary laser power</a></h3>
       <p>
@@ -683,8 +684,58 @@
         decoder assumes no loss and perfect checks; it does not measure a logical error rate.
       </aside>
     </section>
+    <section id="processor">
+      <small>Virtual AtomBench / 12 · Processor studies</small>
+      <h2>Operate the processor</h2>
+      <p>
+        Orbit or zoom the schematic. Reset view restores the camera. The SLM supplies static sites; the
+        AOD carries atoms between zones. Trap rays switch off during gates. Turning off a required
+        channel blocks results and JSON until it is restored. These switches are shared across both
+        studies. With WebGL disabled, the calculations and controls still work.
+      </p>
+      <h3>
+        <a href="index.html#gate" target="_blank" rel="noopener">CZ · separate loss from leakage</a>
+      </h3>
+      <p>
+        Start with both beams at 100%. Increase the 420 nm offset to 0.5 beam radii: the local Gaussian
+        intensity falls to 60.65%. Return it to zero. Change temperature alone, then scattering alone.
+        Inspect phase opens the coherent model only. JSON also contains the noisy calculation and four
+        simulated Bell overlaps.
+      </p>
+      <p>
+        Trial values: 10 µK, 2,000 scattering events per second per driven ground-state atom, 100 µs
+        lifetime. Independent velocities produce 43.11 kHz rms Doppler shifts. Noisy fidelity is about
+        99.807%. Loss leaves the model; leakage is residual Rydberg occupation. The first-order estimate
+        on the preceding page is a diagnostic, not another term to add.
+      </p>
+      <aside>
+        The echo model alternates ideal global X flips between CZ pulses, projects out leakage after each
+        gate and fits log overlap at 1, 5, 9 and 13 pulses with a free intercept. Its factor (about
+        99.758%) is neither average gate fidelity nor a refit of the
+        <a href="https://doi.org/10.1038/s41586-023-06481-y">published 99.52(4)%</a>. There are no
+        experimental shots or confidence intervals in this simulation.
+      </aside>
+      <h3>
+        <a href="index.html#bluvstein" target="_blank" rel="noopener"
+          >Zones · test transport and checks</a
+        >
+      </h3>
+      <p>
+        Select step 2 or 4 and press play. The slowed replay follows a quintic path. Set pitch to 80 µm,
+        speed to 1 µm/µs and acceleration limit to 0.01 µm/µs². The speed is reduced to satisfy the
+        limit. Readouts refer to the end of the step.
+      </p>
+      <p>
+        Inject Z on target B. It propagates back to A. At readout, compare the ideal result with three
+        noisy rounds. Each triplet lists binary checks; the arrow gives their bitwise majority. At 0%
+        check error the two decoders agree. At 50%, vary the seed. A nonzero residual syndrome is
+        detectable, not a classified logical failure. Clear both faults, set check error to zero and
+        enable Ancilla Z fault: one bare ancilla transfers Z to sites 5 and 7. Correction at 2 leaves
+        logical Z on A. This teaching circuit is not the paper’s fault-tolerant preparation.
+      </p>
+    </section>
     <section id="readout">
-      <small>Virtual AtomBench / 12 · Lab notebook</small>
+      <small>Virtual AtomBench / 13 · Lab notebook</small>
       <h2>Record and troubleshoot a run</h2>
       <h3>Minimum record</h3>
       <p>

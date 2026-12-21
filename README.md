@@ -12,8 +12,10 @@ Align a beam on a 3D optical table, explore a single optical tweezer, drive a pa
 
 [Lab setup](https://hairuohuang.github.io/Virtual-AtomBench/#lab) shows hardware, physics and experiment protocol together. Preview a preset or explore either standalone paper model. [Study guide and checks](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#platforms).
 
-- [Evered · laser sensitivity](https://hairuohuang.github.io/Virtual-AtomBench/#gate): vary relative powers at fixed pulse timing. Compare coherent error with a separate lifetime estimate.
-- [Bluvstein · zoned processor](https://hairuohuang.github.io/Virtual-AtomBench/#bluvstein): transport two seven-atom code blocks, propagate X faults through a transversal CNOT and decode ideal syndromes. A teaching subset of the [Nature paper](https://doi.org/10.1038/s41586-023-06927-3), not an experimental logical error benchmark.
+- [Evered · laser sensitivity](https://hairuohuang.github.io/Virtual-AtomBench/#gate): adjust drive powers and pointing, integrate thermal motion and loss, and fit a simulated odd CZ train.
+- [Bluvstein · zoned processor](https://hairuohuang.github.io/Virtual-AtomBench/#bluvstein): replay acceleration-limited transport, propagate X and Z faults through a transversal CNOT and compare ideal and noisy checks. A teaching subset of the [Nature paper](https://doi.org/10.1038/s41586-023-06927-3), not an experimental logical error benchmark.
+
+[3D controls and model limits](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#processor) · The processor views are schematics, not calibrated optical layouts. JSON includes the trial parameters, source DOI and simulated results.
 
 **[Paper study: Evered et al. (2023)](https://hairuohuang.github.io/Virtual-AtomBench/#evered)** · Reconstruct the fixed-amplitude CZ pulse from [Fig. 1c and Methods Eq. (1)](https://doi.org/10.1038/s41586-023-06481-y). Compare ideal and finite blockade, switch the interaction off and export both simulated trajectories. This is not a reproduction of the experimental fidelity benchmark. [Study guide](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#evered).
 
