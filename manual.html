@@ -172,7 +172,7 @@
         <li>
           <a href="#evered">Evered CZ</a> · <a href="#platforms">Laser errors and Bluvstein logic</a>
         </li>
-        <li><a href="#readout">Reading results</a> · Diagnose unexpected outcomes.</li>
+        <li><a href="#readout">Reading results</a> · <a href="#circuit">Circuit lab and compiler</a></li>
       </ol>
       <h3>Before each experiment</h3>
       <p>
@@ -778,6 +778,48 @@
         <a href="https://github.com/HairuoHuang/Virtual-AtomBench">Project and updates</a> · Virtual
         AtomBench · Public teaching simulation
       </p>
+    </section>
+    <section id="circuit">
+      <small>Virtual AtomBench / 14 · Circuit lab</small>
+      <h2>From a circuit to measured bits</h2>
+      <p>
+        Open <a href="index.html#circuit" target="_blank" rel="noopener">Circuit lab</a>. Choose GHZ and
+        Demo array. In Atom mapping, select a qubit and click a site to move it or swap assignments.
+        Auto-map ranks sites by loading probability. The grid shows site order, not metric distances.
+      </p>
+      <h3>1 · Edit and compile</h3>
+      <p>
+        Choose a gate and wires, then + to append. CX uses control first. Drag a gate or select it and
+        use the arrows to reorder. Compile displays the mapping. Compiler shows native operations: H is a
+        virtual Z rotation by π followed by a Y rotation by π/2, up to global phase. CX uses H–CZ–H on
+        the target. Independent local rotations can overlap. CZ gates use a single shared lane, so atom
+        moves and gate windows are serialized.
+      </p>
+      <p>
+        OpenQASM accepts a restricted 2.0 template with qelib1.inc, matching q and c registers, 2–4
+        qubits, up to 48 h, x, z, cx or cz gates and a final measure q → c (ASCII arrow). Edit the
+        generated template and choose Apply QASM. JSON records the compiled plan and latest run.
+      </p>
+      <h3>2 · Inspect the sequence</h3>
+      <p>
+        Pulses shows the phase waveform and event times. Trial assumptions: a 1 MHz local Rabi frequency,
+        instantaneous frame updates, one remote pair at (±1,100) µm, fixed +450 MHz interaction and
+        straight-line transport at the chosen mean speed. Motion is a timing estimate only. No collision
+        planning, heating or trap handoff loss is included.
+      </p>
+      <h3>3 · Run and compare</h3>
+      <p>
+        Use 1,024 shots and seed 42. Ideal GHZ gives 0000 and 1111 with equal probability. q0 is the
+        rightmost bit. Model uses the projected CZ return amplitudes with decay and scattering; counts
+        plus losses equal shots. A population histogram alone cannot certify entanglement. Try Bell echo
+        to test return to 00. Copy Evered drive copies powers, offset, lifetime and scattering, not
+        thermal motion or shutter states.
+      </p>
+      <aside>
+        For the live array, first choose Tweezer array → Load example, then Circuit lab → Live optical
+        bench. The 852 nm path affects loading and mapping, not the separate CZ drive. The product of
+        independent loading probabilities is shown separately; shots start loaded.
+      </aside>
     </section>
   </main>
 </html>
