@@ -10,6 +10,8 @@ Align a beam on a 3D optical table, explore a single optical tweezer, drive a pa
 
 ## Experiments
 
+Start in **Guided**: Auto-align → Next → Split equally → Next → Load example. **More labs** opens a preset in Explorer. Choose **Research** for the full instrument controls. In Evered CZ, record a run and vary laser power to compare fidelity against your own baseline.
+
 [Lab setup](https://hairuohuang.github.io/Virtual-AtomBench/#lab) shows hardware, physics and experiment protocol together. Preview a preset or explore either standalone paper model. [Study guide and checks](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#platforms).
 
 - [Evered · laser sensitivity](https://hairuohuang.github.io/Virtual-AtomBench/#gate): adjust drive powers and pointing, integrate thermal motion and loss, and fit a simulated odd CZ train.
