@@ -10,7 +10,7 @@ Align a beam on a 3D optical table, explore a single optical tweezer, drive a pa
 
 ## Experiments
 
-Use the language menu beside References to switch between English, 简体中文, Español and 日本語 without resetting the experiment. The manual is in English.
+Use the language menu beside References to switch between English, 简体中文, Español, 日本語, Français and Deutsch without resetting the experiment. The manual is in English.
 
 [Circuit lab](https://hairuohuang.github.io/Virtual-AtomBench/#circuit) · Edit a 2–4 qubit program, assign atoms to traps and compile rotations, CZ pulses and estimated moves. Compare ideal and projected results. [Circuit guide](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#circuit). Uses [jsqubits](https://github.com/davidbkemp/jsqubits) for state-vector operations. The compiler is a teaching model, not a hardware backend.
 
