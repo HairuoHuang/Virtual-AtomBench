@@ -10,6 +10,16 @@ Align a beam on a 3D optical table, explore a single optical tweezer, drive a pa
 
 ## Experiments
 
+[![Custom optical table and a simulated 3 × 3 atom loading shot](design.png)](https://hairuohuang.github.io/Virtual-AtomBench/#design)
+
+**Array example:** Open [Empty Optical Table](https://hairuohuang.github.io/Virtual-AtomBench/#design) and choose **Array example**. Follow LAS → L → AOM → EOM → AOD → OBJ → VAC. Change AOD5 from 3 to 4 sites per side to redistribute the available power across 16 traps. Try increasing the waist at OBJ6 or reducing the drive at AOM3. Hover over a site to inspect power, depth and loading probability. Filled dots are one simulated loading shot; the refresh button draws another. Circuit lab uses the modeled probabilities, not the individual shot.
+
+This is an idealized 852 nm model. The thin lens steers the chief ray, the AOM uses an 80 MHz drive model, and EOM phase is tracked without interference. AOD and SLM represent uniform square grids with illustrative efficiencies of 50% and 70%; the last grid sets the pattern. OBJ sets the waist at the cell, with 5 µm site spacing. No wavefront propagation or real vacuum dynamics are inferred.
+
+[Empty Optical Table](https://hairuohuang.github.io/Virtual-AtomBench/#design) · Click a component to place it or drag it onto the table. Set the surface normal in degrees from +X toward +Z. Positions are in mm, with at least 60 mm between centers. The browser retains the last layout when local storage is available. Standard bench returns to the original experiment.
+
+Try **Load example**: a 30 mW laser passes through HWP2 at 22.5° and PBS3. PM4 and RF5 should each read 15 mW. Set HWP2 to 0° to send all power to RF5 or 45° to darken it. With one RF array illuminated, **Circuit lab** uses the four modeled sites. RF combines the relay, AOM, AOD and objective. This 852 nm chief-ray model does not simulate diffraction, interference or mechanical obstructions.
+
 Use the language menu beside References to switch between English, 简体中文, Español, 日本語, Français and Deutsch without resetting the experiment. The manual is in English.
 
 [Circuit lab](https://hairuohuang.github.io/Virtual-AtomBench/#circuit) · Edit a 2–4 qubit program, assign atoms to traps and compile rotations, CZ pulses and estimated moves. Compare ideal and projected results. [Circuit guide](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#circuit). Uses [jsqubits](https://github.com/davidbkemp/jsqubits) for state-vector operations. The compiler is a teaching model, not a hardware backend.
