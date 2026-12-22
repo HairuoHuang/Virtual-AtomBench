@@ -10,6 +10,8 @@ Align a beam on a 3D optical table, explore a single optical tweezer, drive a pa
 
 ## Experiments
 
+Use the language menu beside References to switch between English, 简体中文, Español and 日本語 without resetting the experiment. The manual is in English.
+
 [Circuit lab](https://hairuohuang.github.io/Virtual-AtomBench/#circuit) · Edit a 2–4 qubit program, assign atoms to traps and compile rotations, CZ pulses and estimated moves. Compare ideal and projected results. [Circuit guide](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#circuit). Uses [jsqubits](https://github.com/davidbkemp/jsqubits) for state-vector operations. The compiler is a teaching model, not a hardware backend.
 
 Start in **Guided**: Auto-align → Next → Split equally → Next → Load example. **More labs** opens a preset in Explorer. Choose **Research** for the full instrument controls. In Evered CZ, record a run and vary laser power to compare fidelity against your own baseline.
