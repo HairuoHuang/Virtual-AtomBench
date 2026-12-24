@@ -1,10 +1,12 @@
 # Virtual AtomBench
 
-**A modular, physics-based virtual laboratory for neutral-atom quantum computing**
+**A physics-based virtual laboratory for learning and exploring neutral-atom quantum computing.**
 
 [Launch the laboratory](https://hairuohuang.github.io/Virtual-AtomBench/) · [Experiment manual](https://hairuohuang.github.io/Virtual-AtomBench/manual.html) · [Download PDF](https://hairuohuang.github.io/Virtual-AtomBench/manual.pdf)
 
-Align a beam on a 3D optical table, explore a single optical tweezer, drive a pair of atoms and analyze simulated fluorescence. All calculations run in your browser. No installation or account is required.
+Build an optical path, investigate how light reaches an atom array, and compile a small quantum circuit. Virtual AtomBench runs in your browser without an account or installation.
+
+**What can you learn from a run?** Change one parameter and compare the results. For example, increase the number of trap sites at fixed optical power and examine how the power per site and predicted loading probability change. These are simulated estimates, not measurements or performance predictions for a particular machine.
 
 [![Virtual AtomBench: optical table with mirrors, polarization optics, irises and a vacuum cell](bench.png)](https://hairuohuang.github.io/Virtual-AtomBench/)
 
@@ -101,7 +103,11 @@ Open **Alignment** and insert the meter. Turn the yaw and pitch controls, then c
 
 ## Scope
 
-This is an uncalibrated teaching simulation, not a validated model of one specific apparatus. **References** lists literature values and device specifications. The experiments use distinct approximations. They do not constitute a single end-to-end processor simulation.
+Virtual AtomBench supports teaching, parameter studies and exploratory modeling. **References** identifies published values and device specifications. The laboratory also uses illustrative settings and simplifying assumptions.
+
+**What is connected:** In the custom optical table, the array model passes site positions, powers and loading probabilities to the circuit compiler. A displayed loading shot is one random sample, not the compiler's input.
+
+**What is independent:** The paper-based gate and processor studies use separate models. Comparing their trends with a paper is not a reproduction of its measured fidelity. The full system has not been calibrated or validated against a single physical processor. It is not a digital twin or a hardware control system.
 
 For the 3D view, use a modern browser with WebGL 2. For offline use, keep `index.html`, `manual.html` and `manual.pdf` together. The public distribution contains the browser demo and its bundled third-party notices. Research tools and experimental data are not included.
 
