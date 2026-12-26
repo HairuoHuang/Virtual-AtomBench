@@ -1,5 +1,7 @@
 # Virtual AtomBench
 
+Created by [HairuoHuang](https://github.com/HairuoHuang) · [Watch the English video tour](https://hairuohuang.github.io/Virtual-AtomBench/tour.mp4)
+
 **A physics-based virtual laboratory for learning and exploring neutral-atom quantum computing.**
 
 [Launch the laboratory](https://hairuohuang.github.io/Virtual-AtomBench/) · [Experiment manual](https://hairuohuang.github.io/Virtual-AtomBench/manual.html) · [Download PDF](https://hairuohuang.github.io/Virtual-AtomBench/manual.pdf)
@@ -126,3 +128,5 @@ Virtual AtomBench supports teaching, parameter studies and exploratory modeling.
 For the 3D view, use a modern browser with WebGL 2. For offline use, keep `index.html`, `manual.html` and `manual.pdf` together. The public distribution contains the browser demo and its bundled third-party notices. Research tools and experimental data are not included.
 
 © HairuoHuang. All rights reserved for original project materials. Third-party components retain their respective licenses.
+
+You are welcome to try the public demo and share its URL. Please credit HairuoHuang and link to Virtual AtomBench when presenting the project. For permission to redistribute, adapt or commercially reuse original project materials, contact the author. This notice does not limit rights granted by applicable law, GitHub's terms or third-party licenses.
