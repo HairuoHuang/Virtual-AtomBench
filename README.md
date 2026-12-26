@@ -12,6 +12,20 @@ Build an optical path, investigate how light reaches an atom array, and compile 
 
 ## Experiments
 
+**[Enter the 3D laboratory](https://hairuohuang.github.io/Virtual-AtomBench/#room)** · Select A, B or C to edit an optical table. Select D to set the relative powers of the 420 nm and 1013 nm beams. Introduce a pointing offset, then enable PID on the rack (R) and compare residual error. Change AWG phase depth or pulse duration and run a CZ circuit on the linked array. Switch off one beam to test the interlock.
+
+The room shows schematic links. D has fixed optics. The normalized two-photon drive, discrete pointing controller and trigger logic illustrate dependencies, not calibrated hardware or electronics. A simulated CZ return probability is not a measured gate fidelity.
+
+**Linked benches:** In Empty Optical Table, open Linked benches. A sends 852 nm light to B, which modulates it and feeds C. A and B show launched fiber power, C shows total array input. Switch RF · AOM off to interrupt the example, or move TX5 on A from Z = 80 to 81 mm to observe coupling loss. The launch model assumes matched Gaussian modes of 1 mm radius. Each receiver resets the phase, polarization and spatial pattern. Bench edits and undo histories are independent. The single-table design remains separate.
+
+**Hardware database:** Open [Empty Optical Table](https://hairuohuang.github.io/Virtual-AtomBench/#design) and choose **Folded path**. Follow the two turning mirrors to the PBS, the monitor arm and the array. Search for a manufacturer or part in **Hardware database**. Select L7 and swap the lens, then offset its Z position by 5 mm to compare steering. An on-axis chief ray alone will not reveal a change of focal length. Changing the table preserves the layout in millimeters. Snap to holes affects new placements and dragging, not existing positions.
+
+The metric tables follow the dimensions and hole grids of the [Newport M-RS4000-36-12](https://www.newport.com/p/M-RS4000-36-12) and [M-RPR-N-48-8](https://www.newport.com/p/M-RPR-N-48-8). No support legs, damping performance, mounting adapters or vibration spectra are modeled. Compare the schematic with [Caltech's Endres Lab tour](https://www.youtube.com/watch?v=ij_cGdu_0Rk) and [Amsterdam Strontium Lab photos](https://www.strontiumbec.com/gallery). Neither lab's equipment list is implied.
+
+**Diffraction & vacuum:** Load the array example and enable this option in the inspector. Compare zero defocus with 4 µm. The blue curve shows the radial intensity of a single trap relative to an ideal untruncated focus. T is transmitted power fraction, not peak intensity. Change pump speed or conductance and compare the amber H₂ pressure trace with survival after the hold. The default example starts at 10 nPa and reaches about 0.646 nPa after 5 s. Both effects feed the modeled site probabilities used by Circuit lab.
+
+The option applies to all VAC ports, not the integrated RF preset. It uses scalar diffraction of a Gaussian through a circular pupil and a single well-mixed 300 K H₂ volume with constant gas load. It does not propagate vector fields through the whole bench or simulate multi-species vacuum transport.
+
 [![Custom optical table and a simulated 3 × 3 atom loading shot](design.png)](https://hairuohuang.github.io/Virtual-AtomBench/#design)
 
 **Array example:** Open [Empty Optical Table](https://hairuohuang.github.io/Virtual-AtomBench/#design) and choose **Array example**. Follow LAS → L → AOM → EOM → AOD → OBJ → VAC. Change AOD5 from 3 to 4 sites per side to redistribute the available power across 16 traps. Try increasing the waist at OBJ6 or reducing the drive at AOM3. Hover over a site to inspect power, depth and loading probability. Filled dots are one simulated loading shot; the refresh button draws another. Circuit lab uses the modeled probabilities, not the individual shot.
@@ -22,11 +36,11 @@ This is an idealized 852 nm model. The thin lens steers the chief ray, the AOM u
 
 Try **Load example**: a 30 mW laser passes through HWP2 at 22.5° and PBS3. PM4 and RF5 should each read 15 mW. Set HWP2 to 0° to send all power to RF5 or 45° to darken it. With one RF array illuminated, **Circuit lab** uses the four modeled sites. RF combines the relay, AOM, AOD and objective. This 852 nm chief-ray model does not simulate diffraction, interference or mechanical obstructions.
 
-Use the language menu beside References to switch between English, 简体中文, Español, 日本語, Français and Deutsch without resetting the experiment. The manual is in English.
+Use the language menu beside References to switch between English, 简体中文, Español, Français and Deutsch without resetting the experiment. The manual is in English.
 
 [Circuit lab](https://hairuohuang.github.io/Virtual-AtomBench/#circuit) · Edit a 2–4 qubit program, assign atoms to traps and compile rotations, CZ pulses and estimated moves. Compare ideal and projected results. [Circuit guide](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#circuit). Uses [jsqubits](https://github.com/davidbkemp/jsqubits) for state-vector operations. The compiler is a teaching model, not a hardware backend.
 
-Start in **Guided**: Auto-align → Next → Split equally → Next → Load example. **More labs** opens a preset in Explorer. Choose **Research** for the full instrument controls. In Evered CZ, record a run and vary laser power to compare fidelity against your own baseline.
+Start with **Alignment**: Auto-align → Next → Split equally → Next → Load example. Close the task panel to see all instrument controls or select a preset from **More labs**. In Evered CZ, record a run and vary laser power to compare fidelity against your own baseline.
 
 [Lab setup](https://hairuohuang.github.io/Virtual-AtomBench/#lab) shows hardware, physics and experiment protocol together. Preview a preset or explore either standalone paper model. [Study guide and checks](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#platforms).
 
