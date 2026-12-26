@@ -14,11 +14,15 @@ Build an optical path, investigate how light reaches an atom array, and compile 
 
 ## Experiments
 
+**Fiber bend loss** · In the 3D room, expand Fiber bend loss, reduce the corner setback and compare the minimum radius and loss on each routed cord. Toggle the loss model to isolate its effect. A and B show launched power; the next receiver takes the attenuated power. The 420 nm and 1013 nm transmissions scale the two-photon coupling. Missing routes show a dash and add no modeled bend loss to the standalone gate.
+
+The model integrates an illustrative loss per turn over the tangent angle of each rounded bend: L = L20 × exp((20 − R)/6), with R in mm and L20 = 0.04, 0.06 and 0.08 dB/turn at 420, 852 and 1013 nm respectively. Transmission = 10^(−total dB / 10). These are not measured fiber specifications or safe routing limits. Corner setback controls the geometry, not the minimum radius directly. Microbending, polarization evolution and stress are excluded.
+
 **[Enter the 3D laboratory](https://hairuohuang.github.io/Virtual-AtomBench/#room)** · Select A, B or C to edit an optical table. Select D to set the relative powers of the 420 nm and 1013 nm beams. Introduce a pointing offset, then enable PID on the rack (R) and compare residual error. Change AWG phase depth or pulse duration and run a CZ circuit on the linked array. Switch off one beam to test the interlock.
 
 The room shows schematic links. D has fixed optics. The normalized two-photon drive, discrete pointing controller and trigger logic illustrate dependencies, not calibrated hardware or electronics. A simulated CZ return probability is not a measured gate fidelity.
 
-**Linked benches:** In Empty Optical Table, open Linked benches. A sends 852 nm light to B, which modulates it and feeds C. A and B show launched fiber power, C shows total array input. Switch RF · AOM off to interrupt the example, or move TX5 on A from Z = 80 to 81 mm to observe coupling loss. The launch model assumes matched Gaussian modes of 1 mm radius. Each receiver resets the phase, polarization and spatial pattern. Bench edits and undo histories are independent. The single-table design remains separate.
+**Linked zones:** In Empty Optical Table, open Linked zones. A sends 852 nm light to B, which modulates it and feeds C. A and B show launched fiber power, C shows total array input. Switch RF · AOM off to interrupt the example, or move the transmitter in A by 1 mm in Z to observe coupling loss. The launch model assumes matched Gaussian modes of 1 mm radius. Each receiver resets the phase, polarization and spatial pattern. Zone edits and undo histories are independent. The single-table design remains separate.
 
 **Hardware database:** Open [Empty Optical Table](https://hairuohuang.github.io/Virtual-AtomBench/#design) and choose **Folded path**. Follow the two turning mirrors to the PBS, the monitor arm and the array. Search for a manufacturer or part in **Hardware database**. Select L7 and swap the lens, then offset its Z position by 5 mm to compare steering. An on-axis chief ray alone will not reveal a change of focal length. Changing the table preserves the layout in millimeters. Snap to holes affects new placements and dragging, not existing positions.
 
