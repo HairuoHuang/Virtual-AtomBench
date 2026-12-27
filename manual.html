@@ -187,9 +187,9 @@
         the setup.
       </p>
       <p>
-        <b>Model boundary.</b> Open References for numerical sources. These modules combine separate
-        approximations; they are not a calibrated digital twin of one apparatus. No physical equipment is
-        controlled.
+        <b>Model boundary.</b> In References, compare bench parameters above the source list.
+        This teaching model combines several apparatus designs. It is not a calibrated digital twin
+        and controls no physical equipment.
       </p>
     </section>
     <section id="walkthrough">
@@ -213,20 +213,19 @@
       </p>
       <h3>2 · HWP, PBS and PD: test the monitor</h3>
       <p>
-        Set the half-wave plate (HWP) <b>Fast axis</b> to 22.5°. The polarizing beam splitter (PBS) sends
-        1.200 mW to the monitor photodetector (PD). At 45° the entire input goes to PD and the trap
-        branch goes dark. <b>Return to 0°.</b> Monitor PD now reads zero because all the power goes
-        toward M2.
+        Set the half-wave plate (HWP) <b>Fast axis</b> to 22.5°. The diagonal splitting plane of the
+        polarizing beam splitter (PBS) reflects 1.200 mW toward the monitor photodetector (PD).
+        At 45° all power goes to PD. <b>Return to 0°</b> to send all power toward M2.
       </p>
       <h3>3 · M2, I1 and I2: center both spots</h3>
       <p>
         Under Mirror M2 change <b>Yaw</b> from 0.80 to 0 mrad, then <b>Pitch</b> from −0.20 to 0 mrad.
-        Below the scene, Pre-lens estimate should read <b>1.983 → 2.376 → 2.382 mW</b>. Both iris offsets
-        reach 0.000 mm and Transmission reaches 99.2%. The irises still clip the beam edges.
+        Power accepted by the objective rises: <b>1.983 → 2.376 → 2.382 mW</b>. Both iris offsets
+        reach 0.000 mm. Transmission is 99.2% because the irises still clip the beam edges.
       </p>
       <h3>4 · PM: measure, then retract</h3>
       <p>
-        Select <b>Beam → Power meter</b>. The meter slides into the path and stops the beam. Open
+        Select <b>Beam → Power meter</b>. The 9.5 mm diameter detector intercepts the beam. Open
         <b>Alignment → 100 samples</b>. Compare the batch mean μ with the static PM value (about 2.382
         mW); s measures shot-to-shot spread. Uncheck <b>Insert meter</b>, close Alignment and confirm
         <b>Beam → Objective</b>.
@@ -237,20 +236,20 @@
       <small>Virtual AtomBench / 03 · Guided run · Part 2 of 2</small>
       <h2>Build four traps and acquire an image</h2>
       <p>
-        Continue from <a href="#walkthrough">the aligned bench</a>. PM should now be off the path. The
-        AOM, AOD and relay lenses also start off the path, but for a different reason: the RF stage is
-        initially bypassed.
+        Continue from <a href="#walkthrough">the aligned bench</a> with PM retracted. In bypass, one
+        infrared beam passes through the dichroic to the objective. Its single focus has waist
+        λf/(πw) ≈ 2.627 µm (f = 3.1 mm).
       </p>
       <aside>
-        <b>With the stage inserted:</b> I2 → AOM → AOD → L1 → L2 → OBJ → VAC<br />
-        <b>Separate readout:</b> fluorescence from atoms in VAC → CAM
+        <b>RF inserted:</b> I2 → AOM → AOD → L1 → L2 → dichroic → OBJ → VAC<br />
+        <b>Fluorescence:</b> VAC → OBJ → dichroic → CAM (cyan arrows show path, not brightness)
       </aside>
       <h3>5 · AOM and AOD: switch on the array</h3>
       <p>
-        Open <b>RF array</b>. Check <b>Insert RF stage</b> and <b>RF ON</b>. Keep Carrier at 80 MHz,
-        Drive at 30 dBm and X and Y tones at 2 each. The acousto-optic modulator (AOM) controls
-        diffracted power. The deflectors (AOD) distribute it among four sites. Use <b>Optics → RF</b> to
-        see the inserted hardware; use the RF array map to see individual spots.
+        Open <b>RF array</b>. Check <b>Insert RF stage</b> and <b>RF ON</b>. Set Carrier to 80 MHz,
+        Drive to 30 dBm and two tones per axis. The acousto-optic modulator (AOM) selects the +1
+        order. The deflectors (AOD) distribute it among four sites. Their 50% central two-axis
+        efficiency is assumed, not guaranteed.
       </p>
       <p>
         <b>Check:</b> 2.382 mW input → 1.905 mW after AOM → 0.937 mW total after XY + OBJ. Uncheck RF ON:
@@ -259,22 +258,23 @@
       </p>
       <h3>6 · L1, L2 and OBJ: check the focus</h3>
       <p>
-        Open <b>Relay</b>, leave Gap error at zero and close it. The lenses relay the beam to the
-        objective (OBJ). Site #1 should show about 0.234 mW and a 0.973 µm waist. In <b>Tweezer</b>,
-        enable <b>Use transmitted power from the optical bench</b>. Depth is 71.8 µK, too shallow for the
-        model at 30 µK. Set Temperature to <b>10 µK</b> and Release time to <b>20 µs</b>. Seed 17 gives
-        3772/6000 recaptured (62.9%). This test does not set the RF loading temperature.
+        In <b>Relay</b>, keep the 4f gap error at zero. L1 is 20 mm past the AOD exit reference.
+        Site #1 at (−3.01, −3.01) µm has 0.234 mW and a 0.973 µm waist. In <b>Tweezer</b>, follow the bench
+        to use both values. The 71.8 µK trap is too shallow for the model at 30 µK. Set Temperature
+        to <b>10 µK</b> and Release time to <b>20 µs</b>. Seed 17 gives 3772/6000 recaptured (62.9%).
+        This test does not set the RF loading temperature.
       </p>
       <h3>7 · MOT, VAC and CAM: distinguish light from atoms</h3>
       <p>
-        In <b>MOT</b> enable <b>Source shutter</b> and <b>Couple to RF array</b>. Expected occupancy is
-        about 2.75/4. Select <b>Imaging → Capture</b>. Our seed 43 frame showed 3/4 bright sites. A
-        single image need not equal the average.
+        In <b>MOT</b> enable <b>Source shutter</b>, <b>Cooling</b>, <b>Repump</b> and
+        <b>Couple to tweezer loading</b>. Expected occupancy is about 2.75/4.
+        Select <b>Imaging → Capture</b>. Seed 42 gives 3/4 bright sites.
       </p>
       <p>
-        Close Source shutter and capture again. Expected occupancy falls to zero, even though the traps
-        still have light. Reopen the shutter. Use <b>50 shots → Analyze last batch</b> to check detection
-        errors. For a separate 4 × 4 run, try
+        Turn Repump off and capture again. With coupling on, either missing color or a closed
+        shutter stops fresh loading in RF and bypass. Restore Repump. Use
+        <b>50 shots → Analyze last batch</b> to check 200 site readings.
+        For a 4 × 4 run, try
         <a href="index.html#moves" target="_blank" rel="noopener">Rearrangement</a>.
       </p>
       <p>
@@ -287,13 +287,13 @@
       <h2>Where does the light go?</h2>
       <p>
         <b>Move a mount.</b> Drag M1, M2, I1 or I2 in Top view, or enter table offsets ΔX and ΔZ in mm.
-        Try I1 at ΔZ = 5 mm (blocked), then 30 mm (beam clears the housing). Use the reset arrow beside
-        the lock to return I1 to zero.
+        Try I1 at ΔZ = 5 mm (blocked), then 30 mm (beam clears the housing but is not aligned).
+        Reset I1 to zero with the arrow beside the lock.
       </p>
       <p>
-        The 852 nm beam appears in false color. Filter the trap or monitor path. Toggle <b>Beam</b>
-        to hide the light without changing power or labels. Choose M2 and click the mount to adjust its
-        screws.
+        The 852 nm beam appears in false color. The readout and parameter sweep track accepted
+        power at the selected port: PM if inserted, otherwise the AOM entrance in RF mode or the
+        objective pupil in bypass. Only PM is a meter.
       </p>
       <article>
         <h3>01 · Align two irises</h3>
@@ -303,18 +303,19 @@
           Parameter sweep and export CSV.
         </p>
         <p>
-          <b>Check.</b> Initial offsets are about 0.146 and 0.317 mm. Both approach zero. Pre-lens
-          estimate rises from 1.983 to 2.376 mW after Yaw, then 2.382 mW after Pitch.
+          <b>Check.</b> Iris offsets fall from 0.146 and 0.317 mm to zero. Power at the objective
+          rises from 1.983 to 2.376 mW after Yaw, then 2.382 mW after Pitch.
         </p>
         <p>
-          <b>Interpret.</b> The farther iris magnifies angular error. Even centered, a finite aperture
-          clips the tails of the beam. A sampled maximum is not a measurement of the exact optimum.
+          <b>Interpret.</b> Alignment requires light and ≤ 0.05 mm error at both iris centers and
+          against the fixed axis at I1 and OBJ (straight projection). A wide beam can pass this
+          test despite clipping. Shifting both irises to follow a displaced beam cannot.
         </p>
       </article>
       <article>
         <h3><a href="index.html#split" target="_blank" rel="noopener">02 · Polarization</a></h3>
         <p>
-          <b>Do.</b> Record Monitor PD, Clipped and Pre-lens estimate at the preset Fast axis of 22.5°.
+          <b>Do.</b> Record monitor, blocked and objective power at the preset Fast axis of 22.5°.
           Change it to 45°, then 0°.
         </p>
         <p>
@@ -334,8 +335,8 @@
           bias.
         </p>
         <p>
-          <b>Check.</b> Compare the spread and mean of the batches, not just the static reading. Use CSV
-          to inspect individual samples.
+          <b>Check.</b> Gain bias shifts both static and sampled readings. Jitter affects only samples.
+          CSV separates commanded and sampled values. Out-of-range readings are blank.
         </p>
         <p>
           <b>Interpret.</b> Jitter changes the spread; fixed gain bias shifts the scale. A repeatable
@@ -349,17 +350,17 @@
       <article>
         <h3><a href="index.html#input" target="_blank" rel="noopener">04 · RF modulation</a></h3>
         <p>
-          <b>Do.</b> Choose RF array. Keep the carrier fixed, change Drive from 26 to 30 dBm and then
-          uncheck RF ON. Compare the input, AOM output and array power.
+          <b>Do.</b> In RF array at 80 MHz, change Drive from 26 to 30 dBm, then uncheck RF ON.
+          Switch it back on and compare Carrier at 75, 80 and 85 MHz.
         </p>
         <p>
-          <b>Check.</b> Array power changes from about 0.546 to 0.780 mW and then to zero. The upstream
-          input remains near 1.983 mW.
+          <b>Check.</b> Array power goes 0.546 → 0.780 → 0 mW. The +1 order is aligned at 80 MHz.
+          Changing the carrier by ±5 MHz steers it by ±1.014 mrad (4,200 m/s) and halves its power.
         </p>
         <p>
-          <b>Interpret.</b> The acousto-optic modulator (AOM) sends only part of the input into the
-          modeled diffraction order. An upstream reading cannot verify light at a trap. Removing the RF
-          stage bypasses it instead of switching the order off.
+          <b>Interpret.</b> Side paths to beam dumps are schematic, not actual angles. Rejected AOD
+          light need not all be zero order. Finite stops (AOM radius 6 mm, illustrative; AOD 7.5 mm
+          square; lenses, dichroic and pupil) clip the Gaussian beam.
         </p>
       </article>
       <article>
@@ -374,9 +375,8 @@
           photodiode (PD) trace.
         </p>
         <p>
-          <b>Interpret.</b> TTL is the electrical command, AOM is optical power and PD is the filtered
-          response. Compare peaks in mW separately from pulse energy in pJ. This isolated test does not
-          trigger the camera.
+          <b>Interpret.</b> TTL commands the pulse. PD measures filtered +1 order power, not the
+          PBS monitor. Compare peak power in mW with energy in pJ. This test does not trigger CAM.
         </p>
       </article>
       <article>
@@ -405,8 +405,8 @@
           each. Then change X spacing alone.
         </p>
         <p>
-          <b>Check.</b> Initially there are 16 spots with 6.02 µm pitch. At #1 the power is about 0.043
-          mW out of 0.729 mW total. Two tones per axis give four spots.
+          <b>Check.</b> Initially 16 spots have 6.02 µm pitch. With the preset M2 angles, #1 is at
+          (−7.19, −9.35) µm with 0.043 mW of 0.729 mW total. Two tones per axis give four spots.
         </p>
         <p>
           <b>Interpret.</b> Crossed acousto-optic deflectors (AODs) distribute power among sites.
@@ -417,18 +417,18 @@
       <article>
         <h3><a href="index.html#prep" target="_blank" rel="noopener">08 · Vacuum hold</a></h3>
         <p>
-          <b>Do.</b> In MOT, keep coupling to the RF array on. Compare a 20 s hold with a zero hold at 30
-          nPa. Next close Source shutter, open Imaging and capture again.
+          <b>Do.</b> In MOT, keep coupling on. Compare 20 s and zero hold at 30 nPa. Select
+          <b>MOT → Beam</b> or <b>Optics → MOT · D2 / D1 → Cell</b> to inspect all three axes.
         </p>
         <p>
-          <b>Check.</b> At 20 s the supply factor is 98.33% and hold survival is 49.17%. Their product is
-          about 48.35%. At zero hold survival is 100%. Closing the source removes the supply, not the
-          light.
+          <b>Check.</b> At 20 s, 98.33% supply × 49.17% survival gives 48.35%. At zero hold, survival
+          is 100%. Cooling and repump share each retroreflected axis. Each switch controls all three.
         </p>
         <p>
-          <b>Interpret.</b> The magneto-optical trap (MOT) supplies atoms. Background collisions reduce
-          survival. Expected occupancy is an average over repeats, not an integer count for a particular
-          frame.
+          <b>Interpret.</b> The MOT uses ⁸⁷Rb D2 cooling (−24 MHz) and resonant D1 repumping from
+          <a href="https://arxiv.org/pdf/2001.02979#page=2">Samoylenko et al.</a> Their apparatus
+          had two axes ≈20° apart and used SLM/SPCM. Here the axes are orthogonal with AOD/CMOS.
+          Loading follows a curve, not a cooling simulation.
         </p>
       </article>
       <article>
@@ -454,19 +454,23 @@
       <article>
         <h3>10 · Classify fluorescence</h3>
         <p>
-          <b>Do.</b> Open Imaging in a fresh laboratory tab. Click 50 shots and Analyze last batch.
-          Record false positives and missed atoms at two thresholds. Close the analysis, set Delay to 10
-          ms and acquire a new batch.
+          <b>Do.</b> Open Imaging in a fresh tab. Choose 50 shots and Analyze last batch.
+          Compare two thresholds. Close the analysis, set Delay to 10 ms and repeat.
         </p>
         <p>
-          <b>Check.</b> A 4 × 4 image contributes 16 site readings per shot, or 800 per batch. Increasing
-          the threshold rejects dim signals. With the default light pulse and 10 ms delay, overlap falls
-          to zero.
+          <b>Check.</b> In 50 shots, the default single focus gives 50 site readings. A 2 × 2 RF
+          array gives 200; the 4 × 4 array gives 800. At 10 ms delay the default light pulse no
+          longer overlaps the exposure.
         </p>
         <p>
-          <b>Interpret.</b> A false positive is an empty site labeled bright. A miss is an occupied site
-          labeled dark. Raising the threshold cannot increase false positives on a fixed batch, but can
-          increase misses. No overlap means no useful fluorescence signal, not necessarily no atoms.
+          <b>Interpret.</b> Raising the threshold can reduce false positives but increase misses.
+          Incomplete 7 × 7 pixel regions are flagged and excluded, not classified as dark.
+          All regions must fit for rearrangement.
+        </p>
+        <p>
+          <b>Projection.</b> At 780.24 nm and effective NA 0.65, the Gaussian core is 0.617 µm wide
+          at half maximum. The simulated 96 × 96 crop covers 43.2 µm per side (4.6 µm pixels,
+          10.22× magnification). Expect about 600 signal electrons per occupied site in 5 ms.
         </p>
       </article>
       <article>
@@ -510,9 +514,9 @@
           double excitation is suppressed.
         </p>
         <p>
-          <b>Interpret.</b> The diagonal distance is √2 times longer; the inverse-sixth-power interaction
-          becomes eight times smaller. gg means neither atom excited, gr + rg exactly one, rr both. The
-          three probabilities sum to 100% apart from rounding. Both sites start occupied.
+          <b>Interpret.</b> The diagonal is √2 times as long, so the inverse-sixth-power interaction
+          falls eightfold. gg means neither atom excited, gr + rg exactly one, rr both. The model
+          assumes both sites occupied and checks that both receive light.
         </p>
       </article>
       <article>
@@ -537,9 +541,9 @@
         </p>
       </article>
       <aside>
-        <b>Watch the denominator.</b> Conditional theory assumes both atoms loaded. Bright-to-dark counts
-        start from detected bright pairs. Loss and classification errors can mimic excitation. A missing
-        denominator is not a zero probability.
+        <b>Watch the denominator.</b> Both selected regions must fit on the sensor. Theory assumes
+        two loaded atoms. Bright-to-dark counts start from detected bright pairs. Loss and readout
+        errors can mimic excitation. A missing denominator is not a zero probability.
       </aside>
     </section>
     <section id="station">
@@ -753,9 +757,9 @@
       <article>
         <h3>Power at the meter but no atoms</h3>
         <p>
-          Select Beam → Objective. Check polarization, both irises, Insert RF stage, RF ON, the selected
-          site and Source shutter if MOT coupling is enabled. Confirm nonzero exposure overlap and
-          capture a new frame.
+          Select Beam → Objective. Check polarization and both irises. For an array, check Insert RF
+          stage, RF ON and site selection. For coupled loading, open Source shutter. Confirm exposure
+          overlap and capture a new frame.
         </p>
       </article>
       <article>
@@ -816,9 +820,10 @@
         thermal motion or shutter states.
       </p>
       <aside>
-        For the live array, first choose Tweezer array → Load example, then Circuit lab → Live optical
-        bench. The 852 nm path affects loading and mapping, not the separate CZ drive. The product of
-        independent loading probabilities is shown separately; shots start loaded.
+        Load the 2D array, then choose Circuit lab → Live optical bench. Vary 852 nm power and
+        recompile. Compare mapping and joint loading; JSON includes <b>plan.optics</b>. Shots assume
+        loading succeeded. Joint loading × conditional return is not fidelity: even a wrong result
+        can return to the computational space. The CZ drive and readout are independent of CAM.
       </aside>
     </section>
   </main>

@@ -14,7 +14,7 @@ Build an optical path, investigate how light reaches an atom array, and compile 
 
 ## Experiments
 
-**Fiber bend loss** · In the 3D room, expand Fiber bend loss, reduce the corner setback and compare the minimum radius and loss on each routed cord. Toggle the loss model to isolate its effect. A and B show launched power; the next receiver takes the attenuated power. The 420 nm and 1013 nm transmissions scale the two-photon coupling. Missing routes show a dash and add no modeled bend loss to the standalone gate.
+**Fiber bend loss** · In the 3D room, expand Fiber bend loss, reduce the corner setback and compare the minimum radius and loss on each routed cord. Toggle the loss model to isolate its effect. A and B show launched power; the next receiver takes the attenuated power. The 420 nm and 1013 nm transmissions scale the two-photon coupling. A missing excitation route disables the linked CZ drive. The standalone gate study is independent.
 
 The model integrates an illustrative loss per turn over the tangent angle of each rounded bend: L = L20 × exp((20 − R)/6), with R in mm and L20 = 0.04, 0.06 and 0.08 dB/turn at 420, 852 and 1013 nm respectively. Transmission = 10^(−total dB / 10). These are not measured fiber specifications or safe routing limits. Corner setback controls the geometry, not the minimum radius directly. Microbending, polarization evolution and stress are excluded.
 
@@ -59,7 +59,7 @@ Start with **Alignment**: Auto-align → Next → Split equally → Next → Loa
 
 **[Workstation](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#station)** runs three scans from the current bench: M2 yaw, release time and double excitation versus interaction. Set a range, points, shots and seed. Inspect the mean and uncertainty at each point, overlay a previous run, and add notes in Results. The notebook is local to your browser. Export CSV, JSON or a printable report before clearing site data.
 
-In **Optics**, use **Beam** to toggle the 852 nm overlay without changing power or hiding component labels. Filter the trap or monitor path. Choose **M2** for a close-up and click the mirror mount to open Alignment. The appearance is illustrative, not a vendor CAD replica.
+In **Optics**, use **Beam** to toggle the overlay without changing power. Filter the trap, monitor, MOT or imaging path. The cyan arrows trace the fluorescence collection path, not signal brightness. Choose **M2** for a close-up and click the mirror mount to open Alignment. The appearance is illustrative, not a vendor CAD replica.
 
 **New to the bench?** [Follow the beam from the laser to your first image](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#walkthrough). The guided run explains why PM, AOM and AOD start outside the beam and how to check each stage. Then try [Rearrangement](https://hairuohuang.github.io/Virtual-AtomBench/#moves) to compare four center targets before and after two moves.
 
@@ -71,7 +71,11 @@ Quick starts: [RF array](https://hairuohuang.github.io/Virtual-AtomBench/#array)
 
 Use **Top** and drag M1, M2, I1 or I2 by the mount or label. ΔX follows the table length and ΔZ the depth. Use the coordinate inputs for 0.01 mm adjustments. The lock prevents accidental edits to the selected mount; the adjacent reset arrow zeros its offsets. Presets and full resets replace the layout. Try moving I1 from ΔZ = 0 to 5 mm and then 30 mm: the housing first blocks the light and then clears the beam. Return it to zero before alignment. Travel is bounded; other equipment is not freely placeable.
 
-In **Optics**, set both **Yaw** and **Pitch** on mirror M2 to 0 mrad. The estimated power before the objective should rise from about 1.98 to 2.38 mW. Sweep M2 yaw around zero and export the transmission curve as CSV. Select **Beam → Power meter** to intercept the beam before it reaches the atoms.
+In **Optics**, set both **Yaw** and **Pitch** on mirror M2 to 0 mrad. With the default beam, power accepted by the objective should rise from about 1.98 to 2.38 mW. The alignment lesson requires light through both irises and a maximum error of **0.05 mm**. It checks both iris centers and the incident beam's straight-line projection against the fixed axis at I1 and the objective. Moving both irises to follow a displaced beam or clearing the housings does not count. A wider beam can be centered despite lower transmission.
+
+Sweep M2 yaw around zero and export the transmission curve as CSV. The readout and sweep follow the selected port: the inserted power meter (PM), the AOM entrance with the RF stage inserted, or the objective pupil in bypass. Inserting PM intercepts the beam; the other two readings are estimates, not simultaneous meter measurements.
+
+**Standard Bench model.** The monitor branch starts at the PBS splitting plane. The model projects finite apertures onto a common Gaussian beam: PM (9.5 mm diameter), AOM (illustrative 6 mm radius), AOD (7.5 mm square), relay lenses, dichroic and objective pupil, as applicable. L1 is 20 mm beyond the AOD exit reference. Steering changes where the focus or array lands. This first-order model estimates clipping loss, not diffraction from aperture edges.
 
 ### 2. Split the beam
 
@@ -79,7 +83,7 @@ Select **Polarization** under Experiments. With the half-wave plate at 22.5°, t
 
 ### 3. Release and recapture
 
-In **Tweezer**, start with the independent reference settings. Change the release time and compare two temperatures at the same random seed. To couple this experiment to the optics, select **Beam → Objective** and enable **Use transmitted power from the optical bench**. The simulation stops outside its harmonic approximation.
+In **Tweezer**, start with the independent reference settings. Change the release time and compare two temperatures at the same random seed. To follow the bench, select **Beam → Objective** and enable optical coupling. Both power and waist now come from the selected RF spot or the single direct focus. In bypass, the waist is λf/(πw), about 2.63 µm for an incident radius w = 0.32 mm, λ = 852 nm and f = 3.1 mm. The simulation stops outside its harmonic approximation.
 
 ### 4. Observe Rydberg blockade
 
@@ -87,15 +91,19 @@ In **Atom pair**, set Ω / 2π to 1 MHz, Δ / 2π to zero, V / h to zero and pul
 
 ### 5. Classify fluorescence
 
-Restore defaults. In **Imaging**, capture 50 shots and select **Analyze last batch**. Adjust the threshold to compare false positives and missed atoms across 800 simulated site readings. Repeat with a 10 ms delay: exposure now misses the light pulse. Occupancy labels are simulation ground truth, not measured data.
+Restore defaults. In **Imaging**, capture 50 shots and select **Analyze last batch**. With all sites in view, a single focus gives 50 readings, a 2 × 2 RF array gives 200 and a 4 × 4 array gives 800. The software flags incomplete 7 × 7 pixel regions and excludes them from classification rather than counting them as dark. Adjust the threshold to compare false positives and misses. Repeat with a 10 ms delay: exposure now misses the light pulse.
+
+**What the camera sees.** The model collects 780.24 nm fluorescence through the objective and dichroic. A 96 × 96 crop covers 43.2 µm per side (4.6 µm pixels, 10.22× magnification). The effective NA of 0.65 gives a Gaussian approximation to the diffraction core with 0.617 µm full width at half maximum. The model integrates over pixels and adds shot and read noise. With the assumed scattering rate and detection losses, one occupied site gives about 600 signal electrons in 5 ms before cropping and noise. This is a simulation, not a calibrated photon budget.
 
 ### 6. Drive a crossed deflector
 
-In **RF array**, select **Insert RF stage**. Change the number of X and Y tones or the frequency spacing. Select a focal spot and compare its power with the total. Switch RF off, then capture a new image. The upstream power meter can still read light while the first diffracted order is dark. Bypassing the stage restores the independent 4 × 4 imaging example. The RF response and loading estimates are illustrative, not hardware settings.
+In **RF array**, select **Insert RF stage**. Change the number of X and Y tones or the frequency spacing. Select a focal spot and compare its power with the total. Switch RF off, then capture a new image. Light can reach the AOM while the first diffracted order is dark. Bypassing the stage instead sends one infrared beam through the dichroic to the objective, producing one focus. The RF response and loading estimates are illustrative, not hardware settings.
+
+**Try steering with the carrier.** Align M2 first. In the default 2 × 2 RF array at 30 dBm, change Carrier from 80 to 85 MHz. Site #1 moves from x ≈ −3.01 to −1.85 µm and total power falls from 0.937 to 0.468 mW. At 75 MHz, x ≈ −4.17 µm. The AOM +1 order is aligned at 80 MHz; a ±5 MHz change adds about ±1.014 mrad before the 4f relay (assumed acoustic speed 4,200 m/s). Side paths to beam dumps are schematic, not actual angles. The AOD's unselected light need not all be zero order. Its 50% central two-axis efficiency is a model setting, not a guaranteed result.
 
 ### 7. Measure a short pulse
 
-Open **Scope** in the inserted RF stage. Compare a 400 ns gate with a 10 ns gate. Lower the PD bandwidth and compare the receiver peak with the optical peak. This is a separate virtual test, not the polarization monitor or a camera trigger.
+Open **Scope** in the inserted RF stage. Compare a 400 ns gate with a 10 ns gate. Lower the PD bandwidth and compare the receiver peak with the optical peak. This separate receiver samples the AOM +1 order, not the polarization monitor. It does not trigger the camera. A carrier sweep CSV records the command, relative AOM angle and selected spot coordinates at each point.
 
 ### 8. Couple array geometry to two atoms
 
@@ -111,21 +119,27 @@ In **RF array**, insert the stage and open **Relay**. Change the gap error by 15
 
 ### 11. Separate atom supply from trap power
 
-In **MOT**, couple preparation to the RF array and insert the RF stage. Close the source shutter and take another image. Light is still delivered to the traps, but no atoms are loaded. Compare the loading curve with survival during a separate hold. The source and collision parameters come from different references; the transfer model is illustrative.
+In **MOT**, select **Beam** to see the three retroreflected beam pairs. Alternatively choose **Optics → MOT · D2 / D1 → Cell**. Cooling and repump light share each axis. Each switch controls its color on all three axes.
+
+Turn on **Couple to tweezer loading**. With both colors on and the source shutter open, capture an image. Switch off **Repump** and capture again. Trap light remains, but fresh loading stops in both direct and RF modes. Switching off **Cooling** or closing the shutter has the same effect. With coupling off, these controls do not affect trap occupancy. The model uses a loading curve and a separate hold survival estimate; it does not solve cooling dynamics.
+
+The ⁸⁷Rb transitions follow [Samoylenko et al., p. 2](https://arxiv.org/pdf/2001.02979#page=2): D2 cooling at −24 MHz and resonant D1 repumping. The Standard Bench uses three orthogonal axes, an AOD array and a simulated CMOS detector. In the paper two axes were about 20° apart, an SLM formed the traps and a single-photon counting module detected fluorescence.
 
 ### 12. Run a pulse sequence and read out the pair
 
-With an illuminated RF array and **Use RF array geometry** enabled, open **Pulse sequence**. Choose Rabi, Ramsey or Spin echo. Run repeated shots and compare simulated double excitation given initial double occupancy against bright pairs turning dark. The denominators differ. Vary common detuning noise or include trap-off thermal motion. A dark site does not necessarily mean Rydberg excitation.
+With **Use RF array geometry** enabled, choose two illuminated sites and open **Pulse sequence**. Both readout regions must fit on the sensor to run. Choose Rabi, Ramsey or Spin echo. Compare simulated double excitation given initial double occupancy against bright pairs turning dark. The denominators differ. Vary common detuning noise or include trap-off thermal motion. A dark site does not necessarily mean Rydberg excitation.
 
 ### 13. Adjust a mirror and measure repeatability
 
-Open **Alignment** and insert the meter. Turn the yaw and pitch controls, then collect 100 samples. Compare the effect of independent angular jitter and fixed gain bias. The large static reading excludes the batch perturbations. Retract the meter before using the downstream traps.
+Open **Alignment** and insert the meter. Collect 100 samples. Set angle and power jitter to zero, then change gain bias. Both the static reading and batch now shift together. Jitter affects only the samples. The CSV separates commanded values from sampled values and leaves out-of-range readings blank. Retract the meter before using the downstream traps.
 
 ## Scope
 
-Virtual AtomBench supports teaching, parameter studies and exploratory modeling. **References** identifies published values and device specifications. The laboratory also uses illustrative settings and simplifying assumptions.
+Virtual AtomBench supports teaching, parameter studies and exploratory modeling. Open **References** for the parameter comparison above the source list. Check which values come from papers or device specifications and which are assumptions.
 
-**What is connected:** In the custom optical table, the array model passes site positions, powers and loading probabilities to the circuit compiler. A displayed loading shot is one random sample, not the compiler's input.
+**What is connected:** Load the [array preset](https://hairuohuang.github.io/Virtual-AtomBench/#array), open **Circuit lab** and choose **Live optical bench** instead of the example array. Compile Bell, change the 852 nm input power on the bench and compile again. Compare the site mapping and joint loading probability. The exported JSON includes the live setup, power budget and sites in `plan.optics`. The compiler uses modeled loading probabilities, not one camera shot.
+
+**How to read the run:** Shots assume successful loading. The modeled probability of loading all required sites and returning to the computational space is the product of joint loading and conditional return probability. It is not gate fidelity: a wrong computational result also counts as a return. The CZ drive and circuit readout are separate from the tweezer light and fluorescence camera.
 
 **What is independent:** The paper-based gate and processor studies use separate models. Comparing their trends with a paper is not a reproduction of its measured fidelity. The full system has not been calibrated or validated against a single physical processor. It is not a digital twin or a hardware control system.
 
