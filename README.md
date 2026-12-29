@@ -6,9 +6,30 @@ Created by [HairuoHuang](https://github.com/HairuoHuang) · [Watch the English v
 
 [Launch the laboratory](https://hairuohuang.github.io/Virtual-AtomBench/) · [Experiment manual](https://hairuohuang.github.io/Virtual-AtomBench/manual.html) · [Download PDF](https://hairuohuang.github.io/Virtual-AtomBench/manual.pdf)
 
-Build an optical path, investigate how light reaches an atom array, and compile a small quantum circuit. Virtual AtomBench runs in your browser without an account or installation.
+Run a Bell experiment on the [⁸⁷Rb reference machine](https://hairuohuang.github.io/Virtual-AtomBench/#machine), or explore the optical paths one component at a time on the Standard Bench. Virtual AtomBench runs in your browser without an account or installation.
 
-**What can you learn from a run?** Change one parameter and compare the results. For example, increase the number of trap sites at fixed optical power and examine how the power per site and predicted loading probability change. These are simulated estimates, not measurements or performance predictions for a particular machine.
+[![⁸⁷Rb reference machine with a simulated Bell trial, assembly frames and final fluorescence readout](machine.png)](https://hairuohuang.github.io/Virtual-AtomBench/#machine)
+
+## First run: from loading to readout
+
+1. Open the [reference machine](https://hairuohuang.github.io/Virtual-AtomBench/#machine). Choose **Bell**, 32 shots and seed 42. **Step** advances the batch one stage at a time. Each shot starts with fresh loading. Compare the first image with the verification image after rearrangement in **Register**.
+2. In **Pulses**, follow the pair from storage to the gate zone and back. A spatial light modulator (SLM) forms the static traps. Acousto-optic modulators (AOMs) set branch powers; crossed deflectors (AODs) steer the moving tweezers. Raman pulses rotate individual qubits. The 420 nm and 1013 nm beams drive the Rydberg CZ.
+3. In **Results**, compare the ideal distribution with the camera readings. Expect mostly `00` and `11`. A completed batch accounts for every attempt: rejected preparations + gate losses + camera readings = shots. The simulation labels losses separately. A real image alone cannot distinguish loss from a dark qubit. Choose **Export batch** to keep a JSON record.
+4. Change **Gate separation** from 2 to 4 µm, leaving the storage pitch unchanged. Select **Run batch**. In this model, the interaction drops by a factor of 64. Does the same pulse still produce the same Bell state? Compare double excitation and fidelity, not just the bit counts. [Step-by-step guide](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#machine).
+
+The machine accepts 2–4 qubits and a [restricted OpenQASM 2.0 program](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#circuit). Its fidelity, coherence and entanglement witness are calculated from the simulated state given a verified register. A histogram in one basis cannot certify entanglement. The model assumes ideal initialization and spectator removal, and checks transport feasibility without simulating collisions or heating.
+
+**Follow the optics.** Open **Power budget** to compare the static and mobile branches. Both AOM inputs are tilted to align the +1 order at 80 MHz (assumed sound speed 4,200 m/s). The X and Y AODs have a 4f relay with two 50 mm lenses. The view shows their nominal axes, not individual Bragg angles or higher orders. PBS2 combines both branches before a shared 200 mm lens. The beam expansion factors are 5 × 200/375 and 200/75, respectively. A dichroic combines 795 nm Raman light with 420 nm light; 1013 nm enters from the opposite direction. The camera collects fluorescence through the shared objective and a dichroic.
+
+**Model assumptions.** The SLM divides power uniformly across a square grid. Its 58% efficiency, the 50% peak AOD-pair efficiency and 90% relay transmission are illustrative, not vendor specifications. Loading uses a phenomenological curve capped at 75% per site before MOT supply and vacuum losses. Each batch repeats exactly at a fixed seed. The first two stage counters refer to the selected trial; verification and readout totals refer to the whole batch. After rearrangement the display favors a verified trial with movement. Use **Trial** to inspect others.
+
+**Try a small algorithm.** Select **Grover · 11**. A CZ oracle marks the two-bit word 11, then a diffusion step amplifies it. Compare the ideal and simulated counts. In **Pulses**, each OUT or BACK segment moves one atom with one XY tone pair. The first atom waits in an ideal static trap. A 1.6 µm clearance rule avoids occupied sites; the model assumes ideal trap switching and ignores handoff losses and extra diffraction orders.
+
+## Compare experiments
+
+In the [experiment atlas](https://hairuohuang.github.io/Virtual-AtomBench/#atlas), filter by **Assembly** and compare [Endres et al.](https://doi.org/10.1126/science.aah3752) with [Barredo et al.](https://doi.org/10.1126/science.aah3778). Both use images to rearrange atoms. One compresses a line of traps by sweeping RF tones; the other uses a moving tweezer over a static array. The reference machine uses the second approach. Search by instrument or DOI, filter by isotope or design role, then **Download filtered CSV**.
+
+The gate model draws on [Evered et al. (2023)](https://doi.org/10.1038/s41586-023-06481-y) and the separate gate zone on [Bluvstein et al. (2024)](https://doi.org/10.1038/s41586-023-06927-3). The atlas reports results from each paper under its own experimental conditions. The simulator combines selected ideas; it does not reproduce a specific laboratory or predict the performance of its hardware.
 
 [![Virtual AtomBench: optical table with mirrors, polarization optics, irises and a vacuum cell](bench.png)](https://hairuohuang.github.io/Virtual-AtomBench/)
 
@@ -139,7 +160,7 @@ Virtual AtomBench supports teaching, parameter studies and exploratory modeling.
 
 **What is connected:** Load the [array preset](https://hairuohuang.github.io/Virtual-AtomBench/#array), open **Circuit lab** and choose **Live optical bench** instead of the example array. Compile Bell, change the 852 nm input power on the bench and compile again. Compare the site mapping and joint loading probability. The exported JSON includes the live setup, power budget and sites in `plan.optics`. The compiler uses modeled loading probabilities, not one camera shot.
 
-**How to read the run:** Shots assume successful loading. The modeled probability of loading all required sites and returning to the computational space is the product of joint loading and conditional return probability. It is not gate fidelity: a wrong computational result also counts as a return. The CZ drive and circuit readout are separate from the tweezer light and fluorescence camera.
+**Circuit lab versus the reference machine:** Circuit lab shots assume successful loading. The modeled probability of loading all required sites and returning to the computational space is the product of joint loading and conditional return probability. It is not gate fidelity: a wrong computational result also counts as a return. Circuit lab readout is independent of the camera. The reference machine instead simulates preparation, verification and camera readout for the batch, with its own settings.
 
 **What is independent:** The paper-based gate and processor studies use separate models. Comparing their trends with a paper is not a reproduction of its measured fidelity. The full system has not been calibrated or validated against a single physical processor. It is not a digital twin or a hardware control system.
 

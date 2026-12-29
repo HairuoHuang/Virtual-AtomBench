@@ -173,6 +173,7 @@
           <a href="#evered">Evered CZ</a> · <a href="#platforms">Laser errors and Bluvstein logic</a>
         </li>
         <li><a href="#readout">Reading results</a> · <a href="#circuit">Circuit lab and compiler</a></li>
+        <li><a href="#machine">⁸⁷Rb reference machine</a> · Run a Bell experiment and compare papers.</li>
       </ol>
       <h3>Before each experiment</h3>
       <p>
@@ -825,6 +826,65 @@
         loading succeeded. Joint loading × conditional return is not fidelity: even a wrong result
         can return to the computational space. The CZ drive and readout are independent of CAM.
       </aside>
+    </section>
+    <section id="machine">
+      <small>Virtual AtomBench / 15 · Reference machine</small>
+      <h2>From an empty register to a Bell pair</h2>
+      <p>
+        Open the <a href="index.html#machine" target="_blank" rel="noopener">⁸⁷Rb reference machine</a>.
+        Select <b>Bell</b> and 32 shots. Keep seed 42 in <b>Controls</b>. Use <b>Step</b> to advance the batch one
+        stage at a time. Each attempt starts with a fresh loading shot. The Standard Bench and
+        Circuit lab have separate settings.
+      </p>
+      <h3>1 · Load, image and move</h3>
+      <p>
+        Follow both 852 nm branches in <b>Power budget</b>. Each acousto-optic modulator (AOM)
+        selects the +1 order at 80 MHz. A spatial light modulator (SLM) forms the static array;
+        crossed deflectors (AODs) steer the moving traps. The AOD view shows nominal axes and a
+        4f relay, not individual Bragg angles or higher orders. PBS2 combines both branches.
+      </p>
+      <p>
+        Compare the first and verification images in <b>Register</b>. Only bright sites in the
+        first image guide the moves. To proceed, both target sites must
+        appear bright in the second image and contain simulated atoms. This extra occupancy check
+        is available only in simulation. The model removes spectators and initializes the pair in 00.
+      </p>
+      <h3>2 · Inspect the gate</h3>
+      <p>
+        In <b>Pulses</b>, find the local Raman rotations and the outward move, CZ pulse and return.
+        The default storage pitch is 5.5 µm. The 420 nm and 1013 nm beams drive the pair at a
+        different separation: 2 µm in the gate zone. One atom moves at a time; the first waits in
+        an ideal static trap. The model checks range, depth, acceleration and 1.6 µm path clearance,
+        not collision dynamics, handoff loss or heating.
+      </p>
+      <h3>3 · Read the result</h3>
+      <p>
+        In <b>Results</b>, compare the ideal distribution with the camera counts. A push-out removes atoms in |1⟩;
+        bright means 0 and dark is assigned 1. Read q0 on the right. The simulation flags gate loss
+        separately; a real dark pixel alone cannot identify its cause. Check the completed batch:
+        <b>rejected attempts + gate losses + camera words = 32</b>.
+      </p>
+      <p>
+        Expect mostly 00 and 11, not necessarily equal counts. An incoherent mixture can give
+        the same histogram. Fidelity and coherence come from the simulated state after successful
+        preparation, not from the images. For Bell, F (GHZ+) is the overlap with (|00⟩ + |11⟩)/√2
+        squared and W = 0.5 − F. Use <b>Export batch</b> to keep a JSON record.
+      </p>
+      <aside>
+        <b>Test blockade.</b> In <b>Gate lasers</b>, change only <b>Gate separation</b> to 4 µm.
+        Select <b>Run batch</b>.
+        The assumed inverse-sixth law reduces the interaction from 450 to 7.03 MHz. Look for more
+        double excitation and lower Bell fidelity with the unchanged pulse.
+      </aside>
+      <h3>4 · Compare the design with experiments</h3>
+      <p>
+        Open the <a href="index.html#atlas" target="_blank" rel="noopener">experiment atlas</a>.
+        Search for <a href="https://doi.org/10.1126/science.aah3778">Barredo (2016)</a> for assembly,
+        <a href="https://doi.org/10.1038/s41586-023-06481-y">Evered (2023)</a> for CZ pulses and
+        <a href="https://doi.org/10.1038/s41586-023-06927-3">Bluvstein (2024)</a> for zones.
+        Filter by isotope and export CSV. The reference machine combines ideas from different
+        experiments; its simulated numbers are not published measurements.
+      </p>
     </section>
   </main>
 </html>
