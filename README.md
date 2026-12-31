@@ -25,6 +25,24 @@ The machine accepts 2–4 qubits and a [restricted OpenQASM 2.0 program](https:/
 
 **Try a small algorithm.** Select **Grover · 11**. A CZ oracle marks the two-bit word 11, then a diffusion step amplifies it. Compare the ideal and simulated counts. In **Pulses**, each OUT or BACK segment moves one atom with one XY tone pair. The first atom waits in an ideal static trap. A 1.6 µm clearance rule avoids occupied sites; the model assumes ideal trap switching and ignores handoff losses and extra diffraction orders.
 
+## Bell verification: the same counts, three different states
+
+[![Bell verification: an independently sampled parity scan with error bars and camera counts](bell.png)](https://hairuohuang.github.io/Virtual-AtomBench/#bell)
+
+Open [Bell verification](https://hairuohuang.github.io/Virtual-AtomBench/#bell) for an automatic Φ+ scan, or select **Bell verification** on the reference machine and press **Run scan**. Keep **32 shots per setting**, **seed 42** and **16 phase points**. Export CSV or JSON, change **Source** from Φ+ to Φ− and select **Run scan**. Repeat with the 50:50 mixture of 00 and 11. Under **Compare scans at matching settings**, all three have the same default ZZ counts: 11 times `00`, 21 times `11`. Can you tell them apart?
+
+| Ideal source | XX | YY | ZZ | Parity after a shared π/2 pulse |
+| --- | ---: | ---: | ---: | --- |
+| Φ+ | +1 | −1 | +1 | −cos(2φ) |
+| Φ− | −1 | +1 | +1 | +cos(2φ) |
+| 50:50 mixture | 0 | 0 | +1 | 0 |
+
+1. **Pauli bases.** For each basis, subtract the fraction of different bits from the fraction of equal bits. The Bell states have opposite correlations in XX and YY. The mixture has neither correlation in the ideal limit.
+2. **Parity oscillation.** Compare phase as well as amplitude. The two Bell fringes differ by π. With the default mixture, the fitted amplitude (0.036) is smaller than its estimated uncertainty (0.059), so the phase is uninformative. See [Zhang et al. (2010), Fig. 4](https://doi.org/10.1103/PhysRevA.82.030306) for an experimental example.
+3. **Tomography.** Find row 00, column 11 of the density matrix. Ideally its real part is +½, −½ or 0, respectively. The reconstruction uses nine Pauli bases and projects the noisy estimate onto the set of physical states. See [Guţă et al. (2020), §4.1.3](https://doi.org/10.1088/1751-8121/ab8111) for the measurement method.
+
+A default scan makes 800 attempts across 25 settings. Each setting uses fresh preparations and only its successful camera readings for the estimates. The scan reports rejected preparations and gate losses separately. It does not correct preparation, analysis pulse or readout errors. Try **Current circuit** with a two-qubit program of your own. [How to interpret the witness and tomography](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#bell).
+
 ## Compare experiments
 
 In the [experiment atlas](https://hairuohuang.github.io/Virtual-AtomBench/#atlas), filter by **Assembly** and compare [Endres et al.](https://doi.org/10.1126/science.aah3752) with [Barredo et al.](https://doi.org/10.1126/science.aah3778). Both use images to rearrange atoms. One compresses a line of traps by sweeping RF tones; the other uses a moving tweezer over a static array. The reference machine uses the second approach. Search by instrument or DOI, filter by isotope or design role, then **Download filtered CSV**.

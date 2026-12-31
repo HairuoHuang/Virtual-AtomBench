@@ -79,6 +79,22 @@
     li {
       padding: 4px;
     }
+    #bell table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    #bell th,
+    #bell td {
+      padding: 3px;
+      text-align: center;
+      border-bottom: 1px solid #829e99;
+    }
+    #bell th:first-child { text-align: left }
+    @media (max-width: 480px) {
+      #bell table { font-size: 14px }
+    }
     @media screen {
       :root {
         color-scheme: dark;
@@ -173,7 +189,7 @@
           <a href="#evered">Evered CZ</a> · <a href="#platforms">Laser errors and Bluvstein logic</a>
         </li>
         <li><a href="#readout">Reading results</a> · <a href="#circuit">Circuit lab and compiler</a></li>
-        <li><a href="#machine">⁸⁷Rb reference machine</a> · Run a Bell experiment and compare papers.</li>
+        <li><a href="#machine">⁸⁷Rb reference machine</a> · <a href="#bell">Bell verification</a></li>
       </ol>
       <h3>Before each experiment</h3>
       <p>
@@ -865,8 +881,8 @@
         <b>rejected attempts + gate losses + camera words = 32</b>.
       </p>
       <p>
-        Expect mostly 00 and 11, not necessarily equal counts. An incoherent mixture can give
-        the same histogram. Fidelity and coherence come from the simulated state after successful
+        Expect mostly 00 and 11. A mixture can look the same. <a href="#bell">Test the coherence next.</a>
+        Here, fidelity and coherence come from the simulated state after successful
         preparation, not from the images. For Bell, F (GHZ+) is the overlap with (|00⟩ + |11⟩)/√2
         squared and W = 0.5 − F. Use <b>Export batch</b> to keep a JSON record.
       </p>
@@ -884,6 +900,64 @@
         <a href="https://doi.org/10.1038/s41586-023-06927-3">Bluvstein (2024)</a> for zones.
         Filter by isotope and export CSV. The reference machine combines ideas from different
         experiments; its simulated numbers are not published measurements.
+      </p>
+    </section>
+    <section id="bell">
+      <small>Virtual AtomBench / 16 · Bell verification</small>
+      <h2>Same bits, different states</h2>
+      <p>
+        A Bell pair and a classical coin flip can both give half 00 and half 11. Open
+        <a href="index.html#bell" target="_blank" rel="noopener">Bell verification</a>.
+        The first Φ+ scan starts automatically. Keep 32 shots per setting, seed 42 and
+        16 phase points. Save the CSV or JSON, change <b>Source</b> to Φ− and select
+        <b>Run scan</b>. Repeat for the 50:50 mixture of 00 and 11.
+      </p>
+      <h3>1 · Pauli bases</h3>
+      <p>
+        Read the bits as q1 q0. XY measures X on q1 and Y on q0. For N camera readings
+        in a setting, the correlation is <b>E = (n00 + n11 − n01 − n10) / N</b>.
+        In the default scans, all three ZZ histograms have 11 counts of 00 and 21 of 11.
+        Which other measurements distinguish the states? These are the ideal values:
+      </p>
+      <table aria-label="Ideal two-qubit correlations and fidelities">
+        <thead><tr><th scope="col">Source</th><th scope="col">XX</th><th scope="col">YY</th><th scope="col">ZZ</th><th scope="col">F+</th><th scope="col">F−</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Φ+</th><td>+1</td><td>−1</td><td>+1</td><td>1</td><td>0</td></tr>
+          <tr><th scope="row">Φ−</th><td>−1</td><td>+1</td><td>+1</td><td>0</td><td>1</td></tr>
+          <tr><th scope="row">Mixture</th><td>0</td><td>0</td><td>+1</td><td>½</td><td>½</td></tr>
+        </tbody>
+      </table>
+      <p>
+        For Φ± = (|00⟩ ± |11⟩)/√2, <b>F± = (1 ± XX ∓ YY + ZZ)/4</b>. The witness
+        W = ½ − F+ targets Φ+ only. A negative expectation signals entanglement for trusted
+        measurements. A finite sample near zero is inconclusive. Φ− is entangled despite W being positive.
+      </p>
+      <h3>2 · Parity oscillation</h3>
+      <p>
+        Before readout, rotate both qubits by π/2 about X cos φ + Y sin φ. This measures
+        −X sin φ + Y cos φ on each qubit. At φ = 0, look for YY; at π/2, look for XX.
+        The ideal parity is <b>−cos(2φ) for Φ+</b> and +cos(2φ) for Φ−. The mixture is flat at zero.
+        In the fit c + A cos(2φ − θ), the two Bell states have equal amplitude but opposite phase.
+        For the mixture, A ≈ 0.036 is smaller than its estimated uncertainty of 0.059.
+        Ignore θ at such low contrast. Noise can also push a fit above unit amplitude.
+      </p>
+      <h3>3 · Tomography</h3>
+      <p>
+        Nine basis pairs give correlations and single-qubit averages. Inspect the real part at
+        row 00, column 11: ideally +½ for Φ+, −½ for Φ− and zero for the mixture.
+        Sampling noise can give the raw estimate negative eigenvalues. The projection finds
+        the nearest positive semidefinite, trace-one matrix in Frobenius distance. For the
+        default Φ+ scan, the projected F+ is about 0.959 while the three-basis estimate is 1.
+      </p>
+      <aside>
+        <b>Check the denominator.</b> Each setting uses fresh attempts. Rejected preparations
+        and gate losses are excluded from these estimates. The machine’s state diagnostics retain
+        gate loss. The scan does not correct preparation, Raman rotation or readout errors.
+        For your own two-qubit program, choose <b>Current circuit</b> and run again.
+      </aside>
+      <p>
+        Parity: <a href="https://doi.org/10.1103/PhysRevA.82.030306">Zhang et al. (2010), Fig. 4</a>.
+        Tomography: <a href="https://doi.org/10.1088/1751-8121/ab8111">Guţă et al. (2020), §4.1.3</a>.
       </p>
     </section>
   </main>
