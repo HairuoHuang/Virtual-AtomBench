@@ -190,6 +190,7 @@
         </li>
         <li><a href="#readout">Reading results</a> · <a href="#circuit">Circuit lab and compiler</a></li>
         <li><a href="#machine">⁸⁷Rb reference machine</a> · <a href="#bell">Bell verification</a></li>
+        <li><a href="#metrology">Instruments</a> · Test timing, motion, calibration and model errors.</li>
       </ol>
       <h3>Before each experiment</h3>
       <p>
@@ -849,8 +850,8 @@
       <p>
         Open the <a href="index.html#machine" target="_blank" rel="noopener">⁸⁷Rb reference machine</a>.
         Select <b>Bell</b> and 32 shots. Keep seed 42 in <b>Controls</b>. Use <b>Step</b> to advance the batch one
-        stage at a time. Each attempt starts with a fresh loading shot. The Standard Bench and
-        Circuit lab have separate settings.
+        stage at a time. Each attempt starts with a fresh loading shot. Use the default
+        <a href="#metrology">instrument settings</a> for this example.
       </p>
       <h3>1 · Load, image and move</h3>
       <p>
@@ -870,8 +871,8 @@
         In <b>Pulses</b>, find the local Raman rotations and the outward move, CZ pulse and return.
         The default storage pitch is 5.5 µm. The 420 nm and 1013 nm beams drive the pair at a
         different separation: 2 µm in the gate zone. One atom moves at a time; the first waits in
-        an ideal static trap. The model checks range, depth, acceleration and 1.6 µm path clearance,
-        not collision dynamics, handoff loss or heating.
+        an ideal static trap. The batch checks range, depth, acceleration and 1.6 µm clearance.
+        The separate Motion diagnostic tests one handoff without changing batch survival.
       </p>
       <h3>3 · Read the result</h3>
       <p>
@@ -958,6 +959,60 @@
       <p>
         Parity: <a href="https://doi.org/10.1103/PhysRevA.82.030306">Zhang et al. (2010), Fig. 4</a>.
         Tomography: <a href="https://doi.org/10.1088/1751-8121/ab8111">Guţă et al. (2020), §4.1.3</a>.
+      </p>
+    </section>
+    <section id="metrology">
+      <small>Virtual AtomBench / 17 · Instruments</small>
+      <h2>What changes when a pulse arrives late?</h2>
+      <p>
+        Start with Bell on the <a href="index.html#machine" target="_blank" rel="noopener">reference machine</a>.
+        Select <a href="index.html#metrology" target="_blank" rel="noopener">Instruments</a>.
+        Work on a draft. <b>Apply to machine</b> transfers machine settings, not diagnostic results.
+      </p>
+      <h3>1 · Hardware</h3>
+      <p>
+        Start with the reference machine. Try <b>Load nonideal example</b> and compare trap
+        depths. To try an external array, first illuminate the RF array on the Standard bench
+        or one array in Designer in this tab. Select its <b>Array input</b>. The snapshot supplies
+        positions, powers and depths. Designer detects linked zones and imports their CZ drive.
+        Moving traps, atom supply, vacuum and imaging stay local. Reopen the machine to refresh.
+      </p>
+      <h3>2 · Timing</h3>
+      <p>
+        Give 1013 nm a 40 ns lead and lag around 420 nm. Set <b>IR skew</b> to 60 ns.
+        The infrared beam arrives 20 ns late, so the gate is blocked. Restore zero skew.
+        Inspect the controller CSV for pulse times and AWG phase. Adjust phase depth separately.
+      </p>
+      <p>
+        With strict RF checks, allow at least 1 µs per mm of beam diameter
+        (<a href="https://aaoptoelectronic.com/dtsxy-400-850/">AA DTSXY</a> nominal response).
+        The optional <a href="https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/sys/SCAS0154E_C15550-20UP_tec.pdf#page=25">camera</a>
+        floor uses full-frame CoaXPress rates of 120 or 5 fps, not measured crop timing.
+        Disable both checks and zero the timing margins for ideal switching.
+      </p>
+      <h3>3 · Motion</h3>
+      <p>
+        On the first OUT move, vary precooling, probe ramp or travel time one at a time.
+        Inspect capture and heating. The JSON separates stranded and escaped atoms.
+      </p>
+      <h3>4 · Open CZ</h3>
+      <p>
+        Select <b>Use post-transfer Doppler width</b> to try the captured sample’s spread.
+        Logical return, remaining Rydberg population and loss sum to one. This single-gate
+        calculation does not replace the faster batch model.
+      </p>
+      <h3>5 · Calibration</h3>
+      <p>
+        Inspect the camera classification error and Raman oscillations on synthetic data.
+        Check the separate test frames and 12 held-out pulse durations. <b>Use fit</b> copies
+        accepted thresholds or pulse lengths to the draft. A good fit is not a hardware calibration.
+      </p>
+      <h3>6 · Validation</h3>
+      <p>
+        These fixed comparisons do not follow the draft. Residual = prediction minus observation.
+        For the 852 nm trap in <a href="https://arxiv.org/pdf/1611.08048#page=1">Chin et al., §II</a>,
+        depth and radial frequencies set the model. It predicts 17.53 kHz axially versus
+        13.8 kHz measured. The circular well overestimates confinement by 27%.
       </p>
     </section>
   </main>

@@ -6,7 +6,7 @@ Created by [HairuoHuang](https://github.com/HairuoHuang) · [Watch the English v
 
 [Launch the laboratory](https://hairuohuang.github.io/Virtual-AtomBench/) · [Experiment manual](https://hairuohuang.github.io/Virtual-AtomBench/manual.html) · [Download PDF](https://hairuohuang.github.io/Virtual-AtomBench/manual.pdf)
 
-Run a Bell experiment on the [⁸⁷Rb reference machine](https://hairuohuang.github.io/Virtual-AtomBench/#machine), or explore the optical paths one component at a time on the Standard Bench. Virtual AtomBench runs in your browser without an account or installation.
+Run a Bell experiment on the [⁸⁷Rb reference machine](https://hairuohuang.github.io/Virtual-AtomBench/#machine), inspect the [instruments](https://hairuohuang.github.io/Virtual-AtomBench/#metrology), or follow the light on the Standard Bench. Virtual AtomBench runs in your browser without an account or installation.
 
 [![⁸⁷Rb reference machine with a simulated Bell trial, assembly frames and final fluorescence readout](machine.png)](https://hairuohuang.github.io/Virtual-AtomBench/#machine)
 
@@ -17,13 +17,32 @@ Run a Bell experiment on the [⁸⁷Rb reference machine](https://hairuohuang.gi
 3. In **Results**, compare the ideal distribution with the camera readings. Expect mostly `00` and `11`. A completed batch accounts for every attempt: rejected preparations + gate losses + camera readings = shots. The simulation labels losses separately. A real image alone cannot distinguish loss from a dark qubit. Choose **Export batch** to keep a JSON record.
 4. Change **Gate separation** from 2 to 4 µm, leaving the storage pitch unchanged. Select **Run batch**. In this model, the interaction drops by a factor of 64. Does the same pulse still produce the same Bell state? Compare double excitation and fidelity, not just the bit counts. [Step-by-step guide](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#machine).
 
-The machine accepts 2–4 qubits and a [restricted OpenQASM 2.0 program](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#circuit). Its fidelity, coherence and entanglement witness are calculated from the simulated state given a verified register. A histogram in one basis cannot certify entanglement. The model assumes ideal initialization and spectator removal, and checks transport feasibility without simulating collisions or heating.
+The machine accepts 2–4 qubits and a [restricted OpenQASM 2.0 program](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#circuit). Its fidelity, coherence and entanglement witness are calculated from the simulated state given a verified register. A histogram in one basis cannot certify entanglement. The fast batch assumes ideal initialization and spectator removal. It checks transport feasibility; a separate motion diagnostic follows individual trajectories for one move.
 
 **Follow the optics.** Open **Power budget** to compare the static and mobile branches. Both AOM inputs are tilted to align the +1 order at 80 MHz (assumed sound speed 4,200 m/s). The X and Y AODs have a 4f relay with two 50 mm lenses. The view shows their nominal axes, not individual Bragg angles or higher orders. PBS2 combines both branches before a shared 200 mm lens. The beam expansion factors are 5 × 200/375 and 200/75, respectively. A dichroic combines 795 nm Raman light with 420 nm light; 1013 nm enters from the opposite direction. The camera collects fluorescence through the shared objective and a dichroic.
 
-**Model assumptions.** The SLM divides power uniformly across a square grid. Its 58% efficiency, the 50% peak AOD-pair efficiency and 90% relay transmission are illustrative, not vendor specifications. Loading uses a phenomenological curve capped at 75% per site before MOT supply and vacuum losses. Each batch repeats exactly at a fixed seed. The first two stage counters refer to the selected trial; verification and readout totals refer to the whole batch. After rearrangement the display favors a verified trial with movement. Use **Trial** to inspect others.
+**Model assumptions.** By default the SLM divides power uniformly across a square grid. Its 58% efficiency, the 50% peak AOD-pair efficiency and 90% relay transmission are model settings, not measured performance. Loading uses a phenomenological curve capped at 75% per site before MOT supply and vacuum losses. Each batch repeats exactly at a fixed seed. The first two stage counters refer to the selected trial; verification and readout totals refer to the whole batch. After rearrangement the display favors a verified trial with movement. Use **Trial** to inspect others.
 
 **Try a small algorithm.** Select **Grover · 11**. A CZ oracle marks the two-bit word 11, then a diffusion step amplifies it. Compare the ideal and simulated counts. In **Pulses**, each OUT or BACK segment moves one atom with one XY tone pair. The first atom waits in an ideal static trap. A 1.6 µm clearance rule avoids occupied sites; the model assumes ideal trap switching and ignores handoff losses and extra diffraction orders.
+
+## Instruments: test the hardware behind a Bell run
+
+Start with Bell. Select **Instruments** on the reference machine or [open the instrument workspace](https://hairuohuang.github.io/Virtual-AtomBench/#metrology). Adjust the draft, inspect the result, then **Apply to machine** and run the batch again. Motion and Open CZ are separate diagnostics; their estimated losses are not multiplied into the batch. [Worked example](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#metrology).
+
+| Tab | Try this | Read the result |
+| --- | --- | --- |
+| Hardware | Keep the default reference machine. Vary mirror reflectivity, polarization leakage or array uniformity. | Compare the power budget and trap depths. A constant total power need not mean equal loading at each site. |
+| Timing | Give 1013 nm a 40 ns lead and lag around 420 nm, then set **IR skew** to 60 ns. | The infrared beam starts 20 ns too late. Restore zero skew, change AWG phase depth and inspect the controller CSV. |
+| Motion | Vary precooling, probe ramp or travel time on the first OUT move. | Compare capture and heating. Heating refers to the captured sample. The JSON distinguishes stranded and escaped atoms. |
+| Open CZ | Compare a thermal Doppler width with the spread from captured trajectories. | Logical return, Rydberg leakage and loss sum to one. Logical return includes wrong answers. Fidelity does not discard lost runs. |
+| Calibration | Scan synthetic reference frames and Raman pulse durations. | Check classification on separate frames and the fit on 12 held-out durations. **Use fit** copies accepted settings to the draft. |
+| Validation | Compare six published quantities with fixed model predictions. | Residual = predicted minus reported. These checks do not refit themselves to the current draft. |
+
+**Bring your own array.** First illuminate the [Standard Bench RF array](https://hairuohuang.github.io/Virtual-AtomBench/#array) or connect one active array in [Designer](https://hairuohuang.github.io/Virtual-AtomBench/#design). Stay in the same tab. In Hardware, choose **Array input** and check site positions, powers and depths. **Designer / linked room** recognizes linked zones and also supplies their CZ drive. The snapshot replaces the static array, not the moving tweezers, MOT, vacuum or camera. The machine computes loading once. Reopen the machine to refresh the snapshot after changing the source.
+
+**Which specifications apply?** The strict RF check uses the [AA DTSXY-400-850](https://aaoptoelectronic.com/dtsxy-400-850/) nominal response of 1 µs/mm of beam diameter at the modeled deflector. Its listed wavelength is 851 ± 1 nm. The [Hamamatsu ORCA-Quest C15550-20UP, p. 25](https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/sys/SCAS0154E_C15550-20UP_tec.pdf#page=25) lists a typical full well of 7,000 electrons and read noise of 0.43 or 0.27 electrons rms. The optional frame-time floor uses 120 or 5 fps at full resolution over CoaXPress. These are not measured timings for the simulated crop. With strict checks and the frame floor disabled, zero timing margins model ideal switching.
+
+**Where does the model disagree?** With the reported 852 nm trap depth and two radial frequencies from [Chin et al., §II](https://arxiv.org/pdf/1611.08048#page=1), the circular Gaussian model predicts 17.53 kHz axially, about 27% above the held-out measurement of 13.8(1) kHz. The other comparisons cover [collective enhancement](https://arxiv.org/pdf/0810.2960#page=4), [62D interactions](https://arxiv.org/pdf/1302.4262#page=3) and [hydrogen collisions](https://arxiv.org/pdf/2209.02900#page=9). The last is a shallow-trap proxy comparing modeled loss with a cross-calibrated total rate coefficient. The CSV identifies sources, units and uncertainty limits. These checks do not establish the accuracy of the whole machine.
 
 ## Bell verification: the same counts, three different states
 
@@ -102,7 +121,7 @@ In **Optics**, use **Beam** to toggle the overlay without changing power. Filter
 
 **New to the bench?** [Follow the beam from the laser to your first image](https://hairuohuang.github.io/Virtual-AtomBench/manual.html#walkthrough). The guided run explains why PM, AOM and AOD start outside the beam and how to check each stage. Then try [Rearrangement](https://hairuohuang.github.io/Virtual-AtomBench/#moves) to compare four center targets before and after two moves.
 
-The current demo includes 11 presets and 13 guided experiments. Open **Lab manual** beside the experiment selector for step-by-step instructions, reference outputs and troubleshooting. All reported values are simulations.
+The current demo includes 11 presets and 13 guided experiments. Open **Lab manual** beside the experiment selector for step-by-step instructions, reference outputs and troubleshooting. Trial readings are simulated. Validation and the atlas identify published comparison values separately.
 
 Quick starts: [RF array](https://hairuohuang.github.io/Virtual-AtomBench/#array) · [Rearrangement](https://hairuohuang.github.io/Virtual-AtomBench/#moves) · [Ramsey](https://hairuohuang.github.io/Virtual-AtomBench/#ramsey) · [Spin echo](https://hairuohuang.github.io/Virtual-AtomBench/#echo)
 
@@ -182,7 +201,7 @@ Virtual AtomBench supports teaching, parameter studies and exploratory modeling.
 
 **What is independent:** The paper-based gate and processor studies use separate models. Comparing their trends with a paper is not a reproduction of its measured fidelity. The full system has not been calibrated or validated against a single physical processor. It is not a digital twin or a hardware control system.
 
-For the 3D view, use a modern browser with WebGL 2. For offline use, keep `index.html`, `manual.html` and `manual.pdf` together. The public distribution contains the browser demo and its bundled third-party notices. Research tools and experimental data are not included.
+For the 3D view, use a modern browser with WebGL 2. For offline use, keep `index.html`, `manual.html` and `manual.pdf` together. The public distribution contains the browser demo, selected published reference values and bundled third-party notices. It excludes private research tools and unpublished experimental records.
 
 © HairuoHuang. All rights reserved for original project materials. Third-party components retain their respective licenses.
 
