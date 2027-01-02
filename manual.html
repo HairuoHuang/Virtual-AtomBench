@@ -190,7 +190,7 @@
         </li>
         <li><a href="#readout">Reading results</a> · <a href="#circuit">Circuit lab and compiler</a></li>
         <li><a href="#machine">⁸⁷Rb reference machine</a> · <a href="#bell">Bell verification</a></li>
-        <li><a href="#metrology">Instruments</a> · Test timing, motion, calibration and model errors.</li>
+        <li><a href="#metrology">Instruments</a> · Test timing and motion. <a href="#budget">Trace loss and model errors</a>.</li>
       </ol>
       <h3>Before each experiment</h3>
       <p>
@@ -439,14 +439,14 @@
           <b>MOT → Beam</b> or <b>Optics → MOT · D2 / D1 → Cell</b> to inspect all three axes.
         </p>
         <p>
-          <b>Check.</b> At 20 s, 98.33% supply × 49.17% survival gives 48.35%. At zero hold, survival
+          <b>Check.</b> At 20 s, 98.33% supply × 56.84% survival gives 55.89%. At zero hold, survival
           is 100%. Cooling and repump share each retroreflected axis. Each switch controls all three.
         </p>
         <p>
           <b>Interpret.</b> The MOT uses ⁸⁷Rb D2 cooling (−24 MHz) and resonant D1 repumping from
           <a href="https://arxiv.org/pdf/2001.02979#page=2">Samoylenko et al.</a> Their apparatus
           had two axes ≈20° apart and used SLM/SPCM. Here the axes are orthogonal with AOD/CMOS.
-          Loading follows a curve, not a cooling simulation.
+          The hold uses the 300 K <a href="#budget">Rb–H₂ shallow-trap rate</a>.
         </p>
       </article>
       <article>
@@ -871,21 +871,21 @@
         In <b>Pulses</b>, find the local Raman rotations and the outward move, CZ pulse and return.
         The default storage pitch is 5.5 µm. The 420 nm and 1013 nm beams drive the pair at a
         different separation: 2 µm in the gate zone. One atom moves at a time; the first waits in
-        an ideal static trap. The batch checks range, depth, acceleration and 1.6 µm clearance.
-        The separate Motion diagnostic tests one handoff without changing batch survival.
+        a static trap. The planner checks range, depth, acceleration and 1.6 µm clearance.
+        Handoffs, heating and recapture affect the <a href="#budget">loss budget</a>.
       </p>
       <h3>3 · Read the result</h3>
       <p>
         In <b>Results</b>, compare the ideal distribution with the camera counts. A push-out removes atoms in |1⟩;
-        bright means 0 and dark is assigned 1. Read q0 on the right. The simulation flags gate loss
+        bright means 0 and dark is assigned 1. Read q0 on the right. The simulation flags losses
         separately; a real dark pixel alone cannot identify its cause. Check the completed batch:
-        <b>rejected attempts + gate losses + camera words = 32</b>.
+        <b>rejected attempts + losses after verification + camera words = 32</b>.
       </p>
       <p>
         Expect mostly 00 and 11. A mixture can look the same. <a href="#bell">Test the coherence next.</a>
         Here, fidelity and coherence come from the simulated state after successful
-        preparation, not from the images. For Bell, F (GHZ+) is the overlap with (|00⟩ + |11⟩)/√2
-        squared and W = 0.5 − F. Use <b>Export batch</b> to keep a JSON record.
+        preparation, not from the images. For Bell, F (GHZ+) = ⟨Φ+|ρ|Φ+⟩
+        and W = 0.5 − F. Use <b>Export batch</b> to keep a JSON record.
       </p>
       <aside>
         <b>Test blockade.</b> In <b>Gate lasers</b>, change only <b>Gate separation</b> to 4 µm.
@@ -917,8 +917,8 @@
       <p>
         Read the bits as q1 q0. XY measures X on q1 and Y on q0. For N camera readings
         in a setting, the correlation is <b>E = (n00 + n11 − n01 − n10) / N</b>.
-        In the default scans, all three ZZ histograms have 11 counts of 00 and 21 of 11.
-        Which other measurements distinguish the states? These are the ideal values:
+        Which measurements distinguish states that look alike in ZZ?
+        These are the ideal values; measured counts fluctuate.
       </p>
       <table aria-label="Ideal two-qubit correlations and fidelities">
         <thead><tr><th scope="col">Source</th><th scope="col">XX</th><th scope="col">YY</th><th scope="col">ZZ</th><th scope="col">F+</th><th scope="col">F−</th></tr></thead>
@@ -939,21 +939,20 @@
         −X sin φ + Y cos φ on each qubit. At φ = 0, look for YY; at π/2, look for XX.
         The ideal parity is <b>−cos(2φ) for Φ+</b> and +cos(2φ) for Φ−. The mixture is flat at zero.
         In the fit c + A cos(2φ − θ), the two Bell states have equal amplitude but opposite phase.
-        For the mixture, A ≈ 0.036 is smaller than its estimated uncertainty of 0.059.
-        Ignore θ at such low contrast. Noise can also push a fit above unit amplitude.
+        Ignore θ when A is smaller than its uncertainty. Noise can also push a fit above unit amplitude.
       </p>
       <h3>3 · Tomography</h3>
       <p>
         Nine basis pairs give correlations and single-qubit averages. Inspect the real part at
         row 00, column 11: ideally +½ for Φ+, −½ for Φ− and zero for the mixture.
         Sampling noise can give the raw estimate negative eigenvalues. The projection finds
-        the nearest positive semidefinite, trace-one matrix in Frobenius distance. For the
-        default Φ+ scan, the projected F+ is about 0.959 while the three-basis estimate is 1.
+        the nearest positive semidefinite, trace-one matrix in Frobenius distance.
+        The projected F+ and three-basis estimate need not be equal.
       </p>
       <aside>
         <b>Check the denominator.</b> Each setting uses fresh attempts. Rejected preparations
-        and gate losses are excluded from these estimates. The machine’s state diagnostics retain
-        gate loss. The scan does not correct preparation, Raman rotation or readout errors.
+        and losses are excluded from these estimates. The machine’s state diagnostics retain
+        post-verification loss. The scan does not correct preparation, Raman rotation or readout errors.
         For your own two-qubit program, choose <b>Current circuit</b> and run again.
       </aside>
       <p>
@@ -967,15 +966,18 @@
       <p>
         Start with Bell on the <a href="index.html#machine" target="_blank" rel="noopener">reference machine</a>.
         Select <a href="index.html#metrology" target="_blank" rel="noopener">Instruments</a>.
-        Work on a draft. <b>Apply to machine</b> transfers machine settings, not diagnostic results.
+        Edit a draft, then <b>Apply to machine</b>. The next batch and Bell scan use these settings.
       </p>
       <h3>1 · Hardware</h3>
       <p>
         Start with the reference machine. Try <b>Load nonideal example</b> and compare trap
-        depths. To try an external array, first illuminate the RF array on the Standard bench
+        depths. <b>Use supplied waist</b> sets the local focus to <b>Waist input</b> and recomputes
+        trap depths. It does not replace an imported array’s waist. To import an array, illuminate the RF array on the Standard bench
         or one array in Designer in this tab. Select its <b>Array input</b>. The snapshot supplies
         positions, powers and depths. Designer detects linked zones and imports their CZ drive.
         Moving traps, atom supply, vacuum and imaging stay local. Reopen the machine to refresh.
+        If the Standard bench’s 4 × 4 traps are too shallow, try two RF tones per axis
+        and set the reference machine to 5 µK.
       </p>
       <h3>2 · Timing</h3>
       <p>
@@ -988,31 +990,96 @@
         (<a href="https://aaoptoelectronic.com/dtsxy-400-850/">AA DTSXY</a> nominal response).
         The optional <a href="https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/sys/SCAS0154E_C15550-20UP_tec.pdf#page=25">camera</a>
         floor uses full-frame CoaXPress rates of 120 or 5 fps, not measured crop timing.
-        Disable both checks and zero the timing margins for ideal switching.
+        Zero handoff time means abrupt switching, not perfect transfer.
       </p>
       <h3>3 · Motion</h3>
       <p>
-        On the first OUT move, vary precooling, probe ramp or travel time one at a time.
-        Inspect capture and heating. The JSON separates stranded and escaped atoms.
+        Inspect the first outward transfer, including any detours and waits. Compare
+        recapture after trap blanking. Precooling acts once after register verification,
+        before state preparation. Change handoff time or speed separately.
       </p>
       <h3>4 · Open CZ</h3>
       <p>
-        Select <b>Use post-transfer Doppler width</b> to try the captured sample’s spread.
-        Logical return, remaining Rydberg population and loss sum to one. This single-gate
-        calculation does not replace the faster batch model.
+        Inspect the first CZ. Both atoms contribute Doppler shifts. Clear
+        <b>Use post-transfer Doppler width</b> to substitute the initial thermal
+        width. This does not remove transport losses.
       </p>
-      <h3>5 · Calibration</h3>
+      <h3>5 · Loss budget</h3>
+      <p>
+        <a href="#budget">Track successive gates</a>. Do not add transport losses twice.
+      </p>
+      <h3>6 · Calibration</h3>
       <p>
         Inspect the camera classification error and Raman oscillations on synthetic data.
         Check the separate test frames and 12 held-out pulse durations. <b>Use fit</b> copies
         accepted thresholds or pulse lengths to the draft. A good fit is not a hardware calibration.
       </p>
-      <h3>6 · Validation</h3>
+      <h3>7 · Validation</h3>
       <p>
         These fixed comparisons do not follow the draft. Residual = prediction minus observation.
-        For the 852 nm trap in <a href="https://arxiv.org/pdf/1611.08048#page=1">Chin et al., §II</a>,
-        depth and radial frequencies set the model. It predicts 17.53 kHz axially versus
-        13.8 kHz measured. The circular well overestimates confinement by 27%.
+        The CSV retains the earlier baselines for comparison.
+      </p>
+    </section>
+    <section id="budget">
+      <small>Virtual AtomBench / 18 · Loss and model checks</small>
+      <h2>Where did the atoms go?</h2>
+      <p>
+        Open the <a href="index.html#machine" target="_blank" rel="noopener">reference machine</a>.
+        Keep the defaults and run <b>Bell</b>. In <a href="#metrology">Instruments</a>, select
+        <a href="index.html#budget" target="_blank" rel="noopener">Loss budget</a>. Compare
+        survival during transport with the loss and leakage at CZ.
+      </p>
+      <h3>Try a shorter handoff</h3>
+      <p>
+        Change only the handoff from 24 to 8 µs. Keep speed, seed and laser powers fixed.
+        Compare the captured sample’s temperature and both Doppler widths. Select
+        <b>Apply to machine</b> and repeat the batch. A handoff can change heating even if
+        every atom is recovered. The nonideal example also sets 8 µs but changes other controls.
+      </p>
+      <p>
+        Switch to <b>Grover · 11</b> for two CZ gates. Compare their input temperatures.
+        Heating can persist across a return trip. Each site passes its captured mean energy
+        as a temperature, E/(3k<sub>B</sub>). This approximation discards motion correlations
+        between atoms and detailed position and velocity distributions between transfers.
+      </p>
+      <h3>Read the budget in order</h3>
+      <ol>
+        <li><b>Preparation.</b> Rearrangement samples atom survival before the verification
+          image. Failed preparations do not enter the circuit.</li>
+        <li><b>Transport.</b> Track outward transfer, recapture and return. Lost atoms do
+          not contribute a bit value.</li>
+        <li><b>CZ.</b> Logical return, residual Rydberg population and loss sum to one
+          for a normalized input. A logical return can still be wrong.</li>
+        <li><b>Readout.</b> Compare the fraction reaching the camera with the
+          <a href="#bell">Bell estimates</a> conditioned on those readings.</li>
+      </ol>
+      <p>
+        The bars are model probabilities per verified register. With only 32 attempts, a loss
+        category can have a nonzero probability and zero counts. State fidelity includes
+        losses after verification. Conditional fidelity divides by the surviving logical weight.
+      </p>
+      <p>
+        <b>Vacuum.</b> Pumping continues after the hold. The model samples site losses before
+        verification. Until readout starts, it uses static trap depths to estimate register survival
+        for each accepted exposure, then averages those probabilities. The last image adds no loss.
+      </p>
+      <h3>What changed in the predictions?</h3>
+      <p>
+        <b>Trap.</b> The measured <a href="https://arxiv.org/pdf/1611.08048#page=1">852 nm axial
+        frequency</a> is 13.8(1) kHz. Inferring a circular waist from radial motion gives 17.53 kHz.
+        With the same depth and <a href="https://arxiv.org/pdf/1611.08048#page=4">the stated 1.4 µm
+        waist</a> the prediction is 14.35 kHz. The waist is not known to be independent.
+        The model still misses the difference between the two radial frequencies.
+      </p>
+      <p>
+        <b>Gas.</b> Compare the <a href="https://arxiv.org/pdf/2209.02900#page=9">inferred total
+        Rb–H₂ rate</a> of 3.8(2) with the
+        <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=935431#page=4">quantum
+        calculation</a> of 3.9(1) and the earlier
+        <a href="https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=935360#page=35">semiclassical estimate</a>
+        of 4.9 ± 1.2, in 10⁻¹⁵ m³/s at 300 K. The standard
+        hold uses the shallow-trap rate. Only the reference machine subtracts glancing collisions,
+        limiting the correction to its value at 1 mK. This check does not validate that correction.
       </p>
     </section>
   </main>
